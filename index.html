@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: your name in the title and description -->
+  <title>suryasreenivasan · projects</title>
+  <meta name="description" content="Projects by suryasreenivasan: an AI that taught itself Super Mario Bros. 1-1 from pixels, and more on the way.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Set the saved theme before the page paints, so there is no flash. -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand__mark" aria-hidden="true">▸</span>
+        <span class="brand__name" data-site="handle">suryasreenivasan</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#links">Links</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light/dark">
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">student · builder · trial-and-error enthusiast</p>
+        <h1 id="hero-title" data-site="name">suryasreenivasan</h1>
+        <p class="hero__lead" data-site="tagline">I build programs that get better by failing a lot, and write down what I learn along the way.</p>
+        <p class="hero__cta">
+          <a class="btn btn--solid" href="#projects">See the projects</a>
+          <a class="btn" href="https://github.com/suryasreenivasan">GitHub profile</a>
+        </p>
+      </div>
+
+      <figure class="hero__chart" aria-labelledby="hero-chart-cap">
+        <svg viewBox="0 0 320 200" role="img" aria-labelledby="hero-chart-title">
+          <title id="hero-chart-title">Sketch of a learning curve: a jagged line that starts low, stalls, and climbs to a flag at the top right.</title>
+          <g class="grid" aria-hidden="true">
+            <path d="M30 20V170H305"/>
+            <path class="grid__dash" d="M30 32H305"/>
+          </g>
+          <path class="curve" pathLength="1" d="M30 165 L48 160 L62 163 L76 150 L90 154 L104 148 L118 152 L132 128 L146 136 L160 118 L172 124 L186 96 L200 108 L214 84 L228 92 L240 66 L254 74 L268 52 L282 58 L296 34"/>
+          <g class="flag" aria-hidden="true">
+            <path d="M296 34V12"/>
+            <path class="flag__cloth" d="M296 12h14l-4 5 4 5h-14z"/>
+          </g>
+          <text x="34" y="190" class="axis">attempts →</text>
+          <text x="40" y="28" class="axis">goal</text>
+        </svg>
+        <figcaption id="hero-chart-cap">Most of my projects look like this from the inside.</figcaption>
+      </figure>
+    </section>
+
+    <section class="projects wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-head__note">One finished, more in the workshop.</p>
+      </div>
+      <!-- Cards are built from the PROJECTS list in js/data.js -->
+      <div class="cards" id="cards" aria-live="polite"></div>
+      <noscript>
+        <p class="noscript">This list needs JavaScript. You can browse everything on
+        <a href="https://github.com/suryasreenivasan">GitHub</a>.</p>
+      </noscript>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">About</h2>
+      </div>
+      <div class="about__body">
+        <!-- EDIT: your bio (1–2 sentences) goes here -->
+        <p class="about__bio" data-site="bio">[Bio placeholder: one or two sentences about you, written by you.]</p>
+        <ul class="facts" aria-label="Things I work with">
+          <li>Java</li>
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>DeepLearning4J</li>
+          <li>Reinforcement learning</li>
+          <li>HTML / CSS / JS</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="links" aria-labelledby="links-title">
+    <div class="wrap footer__inner">
+      <h2 id="links-title" class="footer__title">Find me</h2>
+      <!-- Built from the LINKS list in js/data.js -->
+      <ul class="links" id="link-list">
+        <li><a href="https://github.com/suryasreenivasan">GitHub</a></li>
+      </ul>
+      <p class="footer__small">Hand-written HTML, CSS and a little JavaScript. No frameworks, no trackers.</p>
+    </div>
+  </footer>
+</body>
+</html>
