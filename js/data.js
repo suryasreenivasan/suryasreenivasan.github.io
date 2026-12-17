@@ -20,19 +20,15 @@
  */
 
 window.SITE = {
-  // EDIT: what name to show. Until you choose, the GitHub handle is used.
-  name: "suryasreenivasan",
+  name: "Surya Sreenivasan",
   handle: "suryasreenivasan",
   tagline:
     "I build programs that get better by failing a lot, and write down what I learn along the way.",
-  // EDIT: your own 1–2 sentence bio.
-  bio: "[Bio placeholder: one or two sentences about you, written by you.]",
+  bio: "I teach computers to play games, then spend way too long figuring out why they keep jumping into pits. Right now I'm building AI, tools and games in Java, Python and JavaScript, one failed attempt at a time.",
 };
 
 window.LINKS = [
   { label: "GitHub", href: "https://github.com/suryasreenivasan" },
-  // { label: "LinkedIn", href: "https://www.linkedin.com/in/..." },
-  // { label: "YouTube",  href: "https://www.youtube.com/@..." },
 ];
 
 window.PROJECTS = [
