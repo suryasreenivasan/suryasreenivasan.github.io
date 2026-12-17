@@ -34,9 +34,9 @@ window.LINKS = [
 window.PROJECTS = [
   {
     title: "Mario AI",
-    hook: "A neural network that taught itself Super Mario Bros. 1-1 from raw pixels.",
+    hook: "A neural network that taught itself to beat Super Mario Bros. 1-1 from raw pixels.",
     body:
-      "A Deep Q-Network written in Java with DeepLearning4J. It sees only the screen and is rewarded only for moving right and reaching the flag; nobody tells it what a pipe or a Goomba is. Replaying the deterministic emulator to start practice runs near where it last died got it to the flag for the first time. It trained for about 10 days on a laptop CPU and Google Colab's free GPU, and now has a second, faster PPO trainer in PyTorch that runs several games in parallel.",
+      "A Deep Q-Network written in Java with DeepLearning4J. It sees only the screen and is rewarded only for moving right and reaching the flag; nobody tells it what a pipe or a Goomba is. Replaying the deterministic emulator to start practice runs near where it last died got it to the flag for the first time. The Java version trained for about 10 days on a laptop CPU and Google Colab's free GPU and got within 430 pixels of the flag. A second trainer in PyTorch, using PPO with several games in parallel, then cleared the level with no randomness after about 9 hours.",
     status: "live",
     featured: true,
     image: {
@@ -45,8 +45,8 @@ window.PROJECTS = [
     },
     stats: [
       { value: "612,022", label: "step of its first flag" },
-      { value: "2732 / 3161", label: "best no-randomness run (x)" },
-      { value: "4.3M", label: "training steps so far" },
+      { value: "Cleared", label: "1-1 with no randomness (PPO)" },
+      { value: "1.09M vs 4.3M", label: "steps: PPO clear vs DQN" },
     ],
     tags: ["Java", "DeepLearning4J", "Double DQN", "PPO", "PyTorch", "Colab GPU"],
     open: {
@@ -55,8 +55,8 @@ window.PROJECTS = [
     },
     source: { href: "https://github.com/suryasreenivasan/mario-dqn" },
     extra: {
-      href: "https://github.com/suryasreenivasan/mario-dqn/blob/main/docs/TRAINING_LOG.md",
-      label: "Training log",
+      href: "https://github.com/suryasreenivasan/mario-dqn/blob/main/videos/1-1-ppo-clear.mp4",
+      label: "Watch the clear",
     },
   },
   {
