@@ -107,4 +107,68 @@ window.PROJECTS = [
     open: { href: "https://suryasreenivasan.github.io/tetherlight/", label: "Play" },
     source: { href: "https://github.com/suryasreenivasan/tetherlight" },
   },
+  {
+    title: "Tetherlight AI lab",
+    hook: "I built a one-button game, then trained an AI to beat it, live in your browser.",
+    body:
+      "100 tiny neural networks learn Tetherlight by evolution: the best ones become the parents of the next generation, and you watch it happen in real time. The finished brain passes the 2 km mark on 83% of courses it has never seen; my hand-written autopilot manages 5%. You can race its ghost.",
+    status: "live",
+    image: {
+      src: "assets/tetherlight-ai.jpg",
+      alt: "The Tetherlight AI lab: generation 17 of 100 small neural networks swinging through the game, beside a chart of distance per generation climbing toward 2,000 metres.",
+      width: 800,
+      height: 420,
+    },
+    tags: ["Neuroevolution", "Neural networks", "Web Workers", "JavaScript"],
+    open: { href: "https://suryasreenivasan.github.io/tetherlight/ai.html", label: "Watch it learn" },
+    source: { href: "https://github.com/suryasreenivasan/tetherlight" },
+  },
+  {
+    title: "Evolvarium",
+    hook: "Watch natural selection happen, live in your browser.",
+    body:
+      "Hundreds of creatures with genes for speed, size and sensing compete for food; the ones that leave more babies pass their genes on, with small random mutations. Four guided experiments (speed vs energy, mutation, predators, genetic drift) each show a real trend on live charts in about two minutes, and every run is repeatable from a seed.",
+    status: "live",
+    image: {
+      src: "assets/evolvarium.jpg",
+      alt: "Evolvarium running the Hunters experiment: reddish creatures and dark spiky hunters on a petri dish, next to the experiment's explanation.",
+      width: 800,
+      height: 420,
+    },
+    tags: ["Simulation", "Biology", "Canvas", "Data viz"],
+    open: { href: "https://suryasreenivasan.github.io/evolvarium/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/evolvarium" },
+  },
+  {
+    title: "Fogwhistle CTF",
+    hook: "A beginner capture-the-flag set in a foggy harbor town.",
+    body:
+      "12 original web, crypto, forensics and reversing puzzles that run entirely in the browser. Answers are checked by SHA-256, hints cost points, and every solve explains how real systems defend against that trick. Comes with a solver script and a headless-browser test suite.",
+    status: "live",
+    image: {
+      src: "assets/fogwhistle.jpg",
+      alt: "The Fogwhistle CTF home page: a lighthouse shining into the fog beside the heading 'Something is hiding in the fog' and a progress panel showing 5 of 12 flags.",
+      width: 800,
+      height: 420,
+    },
+    tags: ["Security", "CTF", "JavaScript", "Python"],
+    open: { href: "https://suryasreenivasan.github.io/fogwhistle-ctf/", label: "Play" },
+    source: { href: "https://github.com/suryasreenivasan/fogwhistle-ctf" },
+  },
+  {
+    title: "Centsible",
+    hook: "A pitch tuner and ear trainer that runs in your browser, accurate to a couple of cents.",
+    body:
+      "Tune guitar, bass, ukulele, violin, cello or your voice with a pitch detector written from scratch (YIN), then train your ear by singing notes and intervals back for a score. Tested on 1,500 synthetic tones; works offline on your phone, and audio never leaves your device.",
+    status: "live",
+    image: {
+      src: "assets/centsible.jpg",
+      alt: "Centsible on two phones: a guitar string being tuned in light mode and a violin in tune in dark mode.",
+      width: 800,
+      height: 420,
+    },
+    tags: ["Web Audio", "Signal processing", "PWA", "JavaScript"],
+    open: { href: "https://suryasreenivasan.github.io/centsible/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/centsible" },
+  },
 ];
