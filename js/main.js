@@ -80,6 +80,94 @@
     });
   }
 
+  /* ---------- trailers ---------- */
+
+  // One shared player. Each trailer has its own address (#trailer-tetherlight),
+  // so a README or a message can link straight to it.
+  var TRAILER_HASH = "#trailer-";
+  var player = null;
+  var pageTitle = document.title;
+
+  function buildPlayer() {
+    var title = el("h2", { class: "trailer__title", id: "trailer-title" });
+    var close = el("button", { class: "btn trailer__close", type: "button", text: "Close" });
+    var video = el("video", { class: "trailer__video", controls: "", playsinline: "", preload: "metadata" });
+    var error = el("p", { class: "trailer__error", role: "alert", hidden: "" });
+    var links = el("div", { class: "trailer__links" });
+    var dialog = el("dialog", { class: "trailer", "aria-labelledby": "trailer-title" }, [
+      el("div", { class: "trailer__bar" }, [title, close]),
+      video,
+      error,
+      links,
+    ]);
+    document.body.appendChild(dialog);
+
+    video.addEventListener("error", function () {
+      if (!video.getAttribute("src")) return;
+      error.textContent = "The trailer didn't load. Check your connection and try again.";
+      error.hidden = false;
+    });
+    close.addEventListener("click", function () { dialog.close(); });
+    // A click on the dark area around the player closes it.
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      if (dialog.open) return; // already reopened with another trailer
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      document.title = pageTitle;
+      if (location.hash.indexOf(TRAILER_HASH) === 0) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    });
+    return { dialog: dialog, title: title, video: video, error: error, links: links };
+  }
+
+  function openTrailer(p) {
+    if (!player) player = buildPlayer();
+    player.title.textContent = p.title;
+    player.error.hidden = true;
+    player.video.poster = p.trailer.poster || "";
+    player.video.src = p.trailer.src;
+    player.video.setAttribute("aria-label", p.title + " trailer");
+    player.links.textContent = "";
+    if (p.open && p.open.href) {
+      player.links.appendChild(el("a", { class: "btn btn--solid", href: p.open.href, text: p.open.label || "Open" }));
+    }
+    if (p.source && p.source.href) {
+      player.links.appendChild(el("a", { class: "btn", href: p.source.href, text: "Source" }));
+    }
+    document.title = p.title + " trailer · " + (SITE.name || "");
+    if (!player.dialog.open) player.dialog.showModal();
+    // Browsers may refuse to start sound before a click; the play button is there either way.
+    var started = player.video.play();
+    if (started && started.catch) started.catch(function () {});
+  }
+
+  function syncTrailer() {
+    var match = null;
+    if (location.hash.indexOf(TRAILER_HASH) === 0) {
+      var wanted = location.hash.slice(TRAILER_HASH.length);
+      match = PROJECTS.filter(function (p) { return p.trailer && slug(p.title) === wanted; })[0];
+    }
+    if (match) openTrailer(match);
+    else if (player && player.dialog.open) player.dialog.close();
+  }
+
+  function trailerButton(p) {
+    if (!p.trailer || !p.trailer.src) return null;
+    // Without <dialog> support the link simply opens the video itself.
+    var canDialog = typeof HTMLDialogElement === "function";
+    return el("a", {
+      class: "btn btn--trailer",
+      href: canDialog ? TRAILER_HASH + slug(p.title) : p.trailer.src,
+      "aria-label": "Watch trailer: " + p.title + (p.trailer.seconds ? ", " + p.trailer.seconds + " seconds" : ""),
+      text: "Watch trailer",
+    });
+  }
+
   function buildCard(p) {
     var soon = p.status === "soon";
     var id = "p-" + slug(p.title);
@@ -135,6 +223,7 @@
     var source = p.source || {};
     var actions = el("div", { class: "card__actions" }, [
       linkOrDisabled(open.href, open.label || "Open", "btn btn--solid"),
+      trailerButton(p),
       linkOrDisabled(source.href, "Source", "btn"),
       p.extra && p.extra.href ? el("a", { class: "card__extra", href: p.extra.href, text: p.extra.label }) : null,
     ]);
@@ -184,5 +273,10 @@
       syncToggle();
     });
     if (media.addEventListener) media.addEventListener("change", syncToggle);
+  }
+
+  if (typeof HTMLDialogElement === "function") {
+    window.addEventListener("hashchange", syncTrailer);
+    syncTrailer();
   }
 })();

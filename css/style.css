@@ -250,6 +250,31 @@ h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
   cursor: not-allowed;
 }
 
+/* ---------- trailers ---------- */
+
+.btn--trailer { gap: 0.5rem; }
+.btn--trailer::before {
+  content: "";
+  border-left: 0.6rem solid var(--warm);
+  border-block: 0.38rem solid transparent;
+}
+
+.trailer {
+  width: min(64rem, calc(100vw - 2rem), calc((100dvh - 11rem) * 16 / 9));
+  min-width: min(20rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.trailer::backdrop { background: rgb(0 0 0 / 0.75); }
+.trailer__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.trailer__title { margin: 0; font-size: 1.2rem; }
+.trailer__video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+.trailer__error { margin: 0.75rem 0 0; color: var(--warm); }
+.trailer__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+
 /* ---------- sections ---------- */
 
 .section-head {

@@ -17,6 +17,8 @@
  *   open     { href, label } the main "try it" link   (label defaults to "Open")
  *   source   { href }        the code link            (label is "Source")
  *   extra    optional { href, label } one more small link
+ *   trailer  optional { src, poster, seconds } adds a "Watch trailer" button;
+ *            link straight to it with #trailer-<title-in-lowercase-with-dashes>
  */
 
 window.SITE = {
@@ -53,6 +55,7 @@ window.PROJECTS = [
       href: "https://colab.research.google.com/github/suryasreenivasan/mario-dqn/blob/main/colab/mario_dqn_colab.ipynb",
       label: "Open in Colab",
     },
+    trailer: { src: "trailers/mario-ai.mp4", poster: "trailers/mario-ai.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/mario-dqn" },
     extra: {
       href: "https://github.com/suryasreenivasan/mario-dqn/blob/main/videos/1-1-ppo-clear.mp4",
@@ -73,6 +76,7 @@ window.PROJECTS = [
     },
     tags: ["JavaScript", "Q-learning", "Canvas"],
     open: { href: "https://suryasreenivasan.github.io/rl-playground/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/rl-playground/docs/rl-playground-video.mp4", poster: "trailers/rl-playground.jpg", seconds: 24 },
     source: { href: "https://github.com/suryasreenivasan/rl-playground" },
   },
   {
@@ -89,6 +93,7 @@ window.PROJECTS = [
     },
     tags: ["Chrome extension", "Manifest V3", "JavaScript"],
     open: { href: "https://github.com/suryasreenivasan/focus-garden#install-unpacked", label: "Install" },
+    trailer: { src: "trailers/focus-garden.mp4", poster: "trailers/focus-garden.jpg", seconds: 24 },
     source: { href: "https://github.com/suryasreenivasan/focus-garden" },
   },
   {
@@ -105,6 +110,7 @@ window.PROJECTS = [
     },
     tags: ["Canvas", "JavaScript", "Web Audio"],
     open: { href: "https://suryasreenivasan.github.io/tetherlight/", label: "Play" },
+    trailer: { src: "https://suryasreenivasan.github.io/tetherlight/assets/explainer.mp4", poster: "trailers/tetherlight.jpg", seconds: 24 },
     source: { href: "https://github.com/suryasreenivasan/tetherlight" },
   },
   {
@@ -137,6 +143,7 @@ window.PROJECTS = [
     },
     tags: ["Simulation", "Biology", "Canvas", "Data viz"],
     open: { href: "https://suryasreenivasan.github.io/evolvarium/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/evolvarium/docs/video.mp4", poster: "trailers/evolvarium.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/evolvarium" },
   },
   {
@@ -153,6 +160,7 @@ window.PROJECTS = [
     },
     tags: ["Security", "CTF", "JavaScript", "Python"],
     open: { href: "https://suryasreenivasan.github.io/fogwhistle-ctf/", label: "Play" },
+    trailer: { src: "https://suryasreenivasan.github.io/fogwhistle-ctf/docs/explainer.mp4", poster: "trailers/fogwhistle-ctf.jpg", seconds: 24 },
     source: { href: "https://github.com/suryasreenivasan/fogwhistle-ctf" },
   },
   {
@@ -169,6 +177,7 @@ window.PROJECTS = [
     },
     tags: ["Web Audio", "Signal processing", "PWA", "JavaScript"],
     open: { href: "https://suryasreenivasan.github.io/centsible/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/centsible/docs/centsible-explainer.mp4", poster: "trailers/centsible.jpg", seconds: 23 },
     source: { href: "https://github.com/suryasreenivasan/centsible" },
   },
 ];
