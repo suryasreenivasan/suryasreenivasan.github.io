@@ -32,6 +32,7 @@
       <nav aria-label="Sections">
         <ul class="nav">
           <li><a href="#projects">Projects</a></li>
+          <li><a href="diorama/">Workshop</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#links">Links</a></li>
         </ul>
@@ -74,10 +75,21 @@
       </figure>
     </section>
 
+    <section class="workshop wrap" aria-labelledby="workshop-title">
+      <a class="workshop__link" href="diorama/">
+        <img src="assets/workshop.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <span class="workshop__text">
+          <strong id="workshop-title">Step into the workshop</strong>
+          <span>A tiny 3D room where every object is one of my projects. Turn it around, feed the fish, drive the robot.</span>
+          <span class="btn btn--solid">Look around</span>
+        </span>
+      </a>
+    </section>
+
     <section class="projects wrap" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p class="section-head__note">One finished, more in the workshop.</p>
+        <p class="section-head__note">All of them are live, and the code is open.</p>
       </div>
       <!-- Cards are built from the PROJECTS list in js/data.js -->
       <div class="cards" id="cards" aria-live="polite"></div>

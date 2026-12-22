@@ -19,6 +19,9 @@
  *   extra    optional { href, label } one more small link
  *   trailer  optional { src, poster, seconds } adds a "Watch trailer" button;
  *            link straight to it with #trailer-<title-in-lowercase-with-dashes>
+ *   diorama  optional name of this project's object in the 3D workshop (diorama/)
+ *
+ * WORKSHOP - text for things in the 3D workshop that are not a project of their own
  */
 
 window.SITE = {
@@ -36,6 +39,7 @@ window.LINKS = [
 window.PROJECTS = [
   {
     title: "Mario AI",
+    diorama: "arcade",
     hook: "A neural network that taught itself to beat Super Mario Bros. 1-1 from raw pixels.",
     body:
       "A Deep Q-Network written in Java with DeepLearning4J. It sees only the screen and is rewarded only for moving right and reaching the flag; nobody tells it what a pipe or a Goomba is. Replaying the deterministic emulator to start practice runs near where it last died got it to the flag for the first time. The Java version trained for about 10 days on a laptop CPU and Google Colab's free GPU and got within 430 pixels of the flag. A second trainer in PyTorch, using PPO with several games in parallel, then cleared the level with no randomness after about 9 hours.",
@@ -63,7 +67,56 @@ window.PROJECTS = [
     },
   },
   {
+    title: "Take Apart",
+    hook: "Ten machines in 3D. Pull them to pieces, click any part, and hear what it does.",
+    body:
+      "From an automatic watch to a drone, each machine comes apart with a slider. Pick a part and it moves the way it does in real life while a narrator explains it, with the words highlighted as they are spoken. The watch runs as one simulation, from the winding rotor to the hands.",
+    status: "live",
+    image: {
+      src: "assets/take-apart.jpg",
+      alt: "The Take Apart gallery of 3D machines on a dark studio background.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["three.js", "WebGL", "Simulation"],
+    open: { href: "https://suryasreenivasan.github.io/take-apart/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/take-apart" },
+  },
+  {
+    title: "Backstitch",
+    hook: "A programming language you can run backward.",
+    body:
+      "A small language with its own lexer, parser, bytecode compiler and stack-based virtual machine, written from scratch. The in-browser debugger steps forward and backward through every instruction, un-drawing pictures as it goes. Checked against Python on 4,000 random expressions.",
+    status: "live",
+    image: {
+      src: "assets/backstitch.jpg",
+      alt: "Backstitch debugger paused halfway through drawing a fractal tree, showing bytecode, stack and call frames.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["JavaScript", "Compilers", "Virtual machine"],
+    open: { href: "https://suryasreenivasan.github.io/backstitch/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/backstitch" },
+  },
+  {
+    title: "Strafe Lab",
+    hook: "Plan a robot's autonomous routine, simulate it, and export the Java.",
+    body:
+      "Draw a routine for an FTC robot, watch a simulated mecanum drivetrain try to follow it within 30 seconds, then export code for Pedro Pathing 3. The export compiles against the real library, and its paths match to within 0.05 degrees. Not yet tested on a real robot.",
+    status: "live",
+    image: {
+      src: "assets/strafe-lab.jpg",
+      alt: "Strafe Lab: a planned path and the simulated robot's track on a top-down field, with a step list.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["Robotics", "Simulation", "JavaScript"],
+    open: { href: "https://suryasreenivasan.github.io/strafe-lab/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/strafe-lab" },
+  },
+  {
     title: "RL Playground",
+    diorama: "maze",
     hook: "Watch reinforcement learning happen in your browser, no install needed.",
     body:
       "An interactive grid world where a Q-learning agent learns by trial and error. Draw walls, lava and coins, then watch the values it learns spread across the grid and change its settings to see what breaks. The small, see-through companion to the Mario AI.",
@@ -81,6 +134,7 @@ window.PROJECTS = [
   },
   {
     title: "Focus Garden",
+    diorama: "garden",
     hook: "A Chrome extension that turns staying focused into a cozy garden game.",
     body:
       "Block distracting sites while you study, and every finished focus session grows a plant in your garden (give up early and it wilts). Focus time also grows crops and animals, and on your break you can cook cute food in a mini-game for boosts. Everything stays on your computer: no accounts, no tracking.",
@@ -98,6 +152,7 @@ window.PROJECTS = [
   },
   {
     title: "Tin Canon",
+    diorama: "birds",
     hook: "A puzzle game about cooperating with your own past.",
     body:
       "You are a wind-up tin bird with one short tune to play. When it ends, it starts again, and your last run plays along beside you as an echo that can hold a door open. Twelve levels in vanilla JavaScript and canvas, with an exhaustive solver that proves each one can be solved and needs its echoes.",
@@ -115,6 +170,7 @@ window.PROJECTS = [
   },
   {
     title: "Tetherlight",
+    diorama: "tether",
     hook: "An original one-button swing game you can play right here in the browser.",
     body:
       "Hold to latch a rope onto the nearest lantern, let go to fling yourself through an endless, randomly built sky. Design, code and sound all from scratch in vanilla JavaScript, canvas and Web Audio.",
@@ -132,6 +188,7 @@ window.PROJECTS = [
   },
   {
     title: "Tetherlight AI lab",
+    diorama: "tether",
     hook: "I built a one-button game, then trained an AI to beat it, live in your browser.",
     body:
       "100 tiny neural networks learn Tetherlight by evolution: the best ones become the parents of the next generation, and you watch it happen in real time. The finished brain passes the 2 km mark on 83% of courses it has never seen; my hand-written autopilot manages 5%. You can race its ghost.",
@@ -148,6 +205,7 @@ window.PROJECTS = [
   },
   {
     title: "Evolvarium",
+    diorama: "tank",
     hook: "Watch natural selection happen, live in your browser.",
     body:
       "Hundreds of creatures with genes for speed, size and sensing compete for food; the ones that leave more babies pass their genes on, with small random mutations. Four guided experiments (speed vs energy, mutation, predators, genetic drift) each show a real trend on live charts in about two minutes, and every run is repeatable from a seed.",
@@ -165,6 +223,7 @@ window.PROJECTS = [
   },
   {
     title: "Fogwhistle CTF",
+    diorama: "lighthouse",
     hook: "A beginner capture-the-flag set in a foggy harbor town.",
     body:
       "12 original web, crypto, forensics and reversing puzzles that run entirely in the browser. Answers are checked by SHA-256, hints cost points, and every solve explains how real systems defend against that trick. Comes with a solver script and a headless-browser test suite.",
@@ -182,6 +241,7 @@ window.PROJECTS = [
   },
   {
     title: "Centsible",
+    diorama: "tuner",
     hook: "A pitch tuner and ear trainer that runs in your browser, accurate to a couple of cents.",
     body:
       "Tune guitar, bass, ukulele, violin, cello or your voice with a pitch detector written from scratch (YIN), then train your ear by singing notes and intervals back for a score. Tested on 1,500 synthetic tones; works offline on your phone, and audio never leaves your device.",
@@ -198,3 +258,10 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/centsible" },
   },
 ];
+
+window.WORKSHOP = {
+  robot: {
+    title: "Practice robot",
+    hook: "I do FTC robotics. This one has mecanum wheels, so it can slide sideways. Take it for a drive.",
+  },
+};

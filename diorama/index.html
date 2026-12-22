@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The workshop · Surya Sreenivasan</title>
+  <meta name="description" content="A tiny 3D workshop you can turn around and poke at. Every object in it is one of Surya Sreenivasan's projects.">
+  <meta name="theme-color" content="#15131d">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="diorama.css">
+  <script src="../js/data.js" defer></script>
+  <script src="js/list.js" defer></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#dock">Skip to the objects</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../" aria-label="Surya Sreenivasan, home page">
+        <span class="brand__mark" aria-hidden="true">▸</span>
+        <span class="brand__name">suryasreenivasan</span>
+      </a>
+      <nav aria-label="Site">
+        <ul class="nav">
+          <li><a href="../#projects">Projects</a></li>
+          <li><a href="./" aria-current="page">Workshop</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-labelledby="stage-title">
+      <img class="stage__still" src="../assets/workshop.jpg" width="1600" height="900" alt="A model of a small workshop at night: a robot on a practice field, an arcade cabinet, a windowsill garden, a fish tank, a lighthouse in a glass dome and two lanterns.">
+      <canvas class="stage__scene" id="scene" aria-hidden="true"></canvas>
+
+      <div class="stage__intro">
+        <h1 id="stage-title">The workshop</h1>
+        <p class="only-live">Everything in here is something I made. Drag to look around, click a thing to try it.</p>
+        <p class="only-still">Everything in here is something I made. The 3D version needs WebGL, so here is a picture. The links are below.</p>
+      </div>
+
+      <div class="tip" id="tip" aria-hidden="true"></div>
+
+      <div class="tools only-live" role="group" aria-label="View">
+        <button type="button" id="day" data-act="day" aria-label="Day time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><span>Day</span></button>
+        <button type="button" id="motion" data-act="motion" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button>
+        <button type="button" data-act="left" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-act="right" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" data-act="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" data-act="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-act="reset" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+      </div>
+
+      <article class="note" id="card" role="region" aria-labelledby="card-title" tabindex="-1" hidden>
+        <button type="button" class="note__close" id="close" aria-label="Close and go back to the whole room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <h2 id="card-title"></h2>
+        <p id="card-hook"></p>
+        <p class="note__links" id="card-links"></p>
+        <div class="note__row">
+          <button type="button" class="note__again" id="again"></button>
+          <button type="button" id="prev" aria-label="Previous object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="next" aria-label="Next object"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </article>
+
+      <div class="pad" id="pad" role="group" aria-label="Drive the robot" hidden>
+        <button type="button" data-key="ccw" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13a7 7 0 1 0 3-6M9 3L7 7l4 2"/></svg></button>
+        <button type="button" data-key="up" aria-label="Drive away"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        <button type="button" data-key="cw" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13a7 7 0 1 1-3-6M15 3l2 4-4 2"/></svg></button>
+        <button type="button" data-key="left" aria-label="Slide left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-key="down" aria-label="Drive closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+        <button type="button" data-key="right" aria-label="Slide right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p>Arrow keys drive, Q and E turn, Space lifts</p>
+      </div>
+
+      <ul class="dock only-live" id="dock" aria-label="Objects in the workshop"></ul>
+    </section>
+
+    <section class="wrap things" aria-labelledby="things-title">
+      <h2 id="things-title">What’s in the room</h2>
+      <!-- Built from js/data.js by js/list.js -->
+      <ul id="things"></ul>
+      <noscript><p>This list needs JavaScript. You can browse everything on <a href="https://github.com/suryasreenivasan">GitHub</a>.</p></noscript>
+      <p class="things__foot">Built in code with <a href="https://threejs.org">three.js</a>: no downloaded models, no pictures. <a href="../">Back to the home page</a></p>
+    </section>
+  </main>
+</body>
+</html>
