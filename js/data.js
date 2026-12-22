@@ -97,6 +97,23 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/focus-garden" },
   },
   {
+    title: "Tin Canon",
+    hook: "A puzzle game about cooperating with your own past.",
+    body:
+      "You are a wind-up tin bird with one short tune to play. When it ends, it starts again, and your last run plays along beside you as an echo that can hold a door open. Twelve levels in vanilla JavaScript and canvas, with an exhaustive solver that proves each one can be solved and needs its echoes.",
+    status: "live",
+    image: {
+      src: "trailers/tin-canon.jpg",
+      alt: "Tin Canon, a puzzle game where small tin birds hold doors open for each other.",
+      width: 960,
+      height: 540,
+    },
+    tags: ["Puzzle", "Canvas", "JavaScript", "Web Audio"],
+    open: { href: "https://suryasreenivasan.github.io/tin-canon/", label: "Play" },
+    trailer: { src: "https://suryasreenivasan.github.io/tin-canon/docs/trailer.mp4", poster: "trailers/tin-canon.jpg", seconds: 22 },
+    source: { href: "https://github.com/suryasreenivasan/tin-canon" },
+  },
+  {
     title: "Tetherlight",
     hook: "An original one-button swing game you can play right here in the browser.",
     body:
