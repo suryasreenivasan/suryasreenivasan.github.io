@@ -114,6 +114,7 @@ window.PROJECTS = [
     },
     tags: ["Neural networks", "JavaScript", "numpy"],
     open: { href: "https://suryasreenivasan.github.io/inkling/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/inkling/docs/trailer.mp4", poster: "trailers/inkling.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/inkling" },
   },
   {
