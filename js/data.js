@@ -67,6 +67,54 @@ window.PROJECTS = [
     },
   },
   {
+    title: "Redwood to Atom",
+    hook: "One continuous zoom from a redwood forest to a single atom.",
+    body:
+      "Scroll from a misty forest into one tree, one needle, one cell and one chlorophyll molecule, down to the magnesium atom at its center, with no cuts. The scale bar always shows how far in you are. Everything is drawn in code and was compared with real photos and published sizes.",
+    status: "live",
+    image: {
+      src: "assets/redwood-to-atom.jpg",
+      alt: "Four stops on the zoom: a redwood forest, rows of pores on a needle, a leaf cell, and a chlorophyll molecule with its magnesium atom.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["WebGL", "three.js", "Biology"],
+    open: { href: "https://suryasreenivasan.github.io/redwood-to-atom/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/redwood-to-atom" },
+  },
+  {
+    title: "Pangram Derby",
+    hook: "26 letters taught themselves to walk. Now they race.",
+    body:
+      "Every letter from A to Z is a physical creature with hinges and muscles, in a physics engine written from scratch. Each one practiced crossing a room by trial and error, and 23 of the 26 learned to do it. Race them all, or teach one yourself in the browser.",
+    status: "live",
+    image: {
+      src: "assets/pangram-derby.jpg",
+      alt: "All 26 letters racing across a bumpy floor, each in its own lane.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["Physics simulation", "Machine learning", "Canvas"],
+    open: { href: "https://suryasreenivasan.github.io/pangram-derby/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/pangram-derby" },
+  },
+  {
+    title: "Inkling",
+    hook: "Draw a doodle and a tiny neural network guesses it, then shows you why.",
+    body:
+      "A small convolutional network written from scratch in numpy and plain JavaScript. It guesses as you draw, highlights the lines that convinced it, and says when it isn't sure. It got 91.8% of 13,600 drawings it had never seen right, and you can teach it new things.",
+    status: "live",
+    image: {
+      src: "assets/inkling.jpg",
+      alt: "Inkling guessing a doodle, with confidence bars beside the drawing pad.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["Neural networks", "JavaScript", "numpy"],
+    open: { href: "https://suryasreenivasan.github.io/inkling/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/inkling" },
+  },
+  {
     title: "Take Apart",
     hook: "Ten machines in 3D. Pull them to pieces, click any part, and hear what it does.",
     body:
