@@ -81,19 +81,19 @@ window.PROJECTS = [
   },
   {
     title: "Focus Garden",
-    hook: "A Chrome extension that grows a little garden while you stay focused.",
+    hook: "A Chrome extension that turns staying focused into a cozy garden game.",
     body:
-      "Block distracting sites while you study, and every finished focus session grows a plant in your garden. Give up early and it wilts. Everything stays on your computer: no accounts, no tracking.",
+      "Block distracting sites while you study, and every finished focus session grows a plant in your garden (give up early and it wilts). Focus time also grows crops and animals, and on your break you can cook cute food in a mini-game for boosts. Everything stays on your computer: no accounts, no tracking.",
     status: "live",
     image: {
       src: "assets/focus-garden.jpg",
-      alt: "The Focus Garden page: a day streak of 10, 15 and a half hours of focus time, and rows of potted plants grown on each day.",
+      alt: "The Focus Garden game screen: a sunny garden with plots of smiling potted plants, pets on the grass, and buttons for the shop, farm and kitchen.",
       width: 800,
       height: 420,
     },
     tags: ["Chrome extension", "Manifest V3", "JavaScript"],
     open: { href: "https://github.com/suryasreenivasan/focus-garden#install-unpacked", label: "Install" },
-    trailer: { src: "trailers/focus-garden.mp4", poster: "trailers/focus-garden.jpg", seconds: 24 },
+    trailer: { src: "trailers/focus-garden.mp4", poster: "trailers/focus-garden.jpg", seconds: 68 },
     source: { href: "https://github.com/suryasreenivasan/focus-garden" },
   },
   {
