@@ -96,6 +96,7 @@ window.PROJECTS = [
     },
     tags: ["JavaScript", "Compilers", "Virtual machine"],
     open: { href: "https://suryasreenivasan.github.io/backstitch/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/backstitch/docs/trailer.mp4", poster: "trailers/backstitch.jpg", seconds: 24 },
     source: { href: "https://github.com/suryasreenivasan/backstitch" },
   },
   {
