@@ -80,6 +80,7 @@ window.PROJECTS = [
     },
     tags: ["three.js", "WebGL", "Simulation"],
     open: { href: "https://suryasreenivasan.github.io/take-apart/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/take-apart/docs/trailer.mp4", poster: "trailers/take-apart.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/take-apart" },
   },
   {
@@ -113,6 +114,7 @@ window.PROJECTS = [
     },
     tags: ["Robotics", "Simulation", "JavaScript"],
     open: { href: "https://suryasreenivasan.github.io/strafe-lab/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/strafe-lab/docs/trailer.mp4", poster: "trailers/strafe-lab.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/strafe-lab" },
   },
   {
