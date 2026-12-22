@@ -80,6 +80,7 @@ window.PROJECTS = [
     },
     tags: ["WebGL", "three.js", "Biology"],
     open: { href: "https://suryasreenivasan.github.io/redwood-to-atom/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/redwood-to-atom/docs/trailer.mp4", poster: "trailers/redwood-to-atom.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/redwood-to-atom" },
   },
   {
@@ -96,6 +97,7 @@ window.PROJECTS = [
     },
     tags: ["Physics simulation", "Machine learning", "Canvas"],
     open: { href: "https://suryasreenivasan.github.io/pangram-derby/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/pangram-derby/docs/trailer.mp4", poster: "trailers/pangram-derby.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/pangram-derby" },
   },
   {
