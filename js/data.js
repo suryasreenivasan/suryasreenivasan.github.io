@@ -17,6 +17,9 @@
  *   open     { href, label } the main "try it" link   (label defaults to "Open")
  *   source   { href }        the code link            (label is "Source")
  *   extra    optional { href, label } one more small link
+ *   diorama  optional name of this project's object in the 3D workshop (diorama/)
+ *
+ * WORKSHOP - text for things in the 3D workshop that are not a project of their own
  */
 
 window.SITE = {
@@ -34,6 +37,7 @@ window.LINKS = [
 window.PROJECTS = [
   {
     title: "Mario AI",
+    diorama: "arcade",
     hook: "A neural network that taught itself to beat Super Mario Bros. 1-1 from raw pixels.",
     body:
       "A Deep Q-Network written in Java with DeepLearning4J. It sees only the screen and is rewarded only for moving right and reaching the flag; nobody tells it what a pipe or a Goomba is. Replaying the deterministic emulator to start practice runs near where it last died got it to the flag for the first time. The Java version trained for about 10 days on a laptop CPU and Google Colab's free GPU and got within 430 pixels of the flag. A second trainer in PyTorch, using PPO with several games in parallel, then cleared the level with no randomness after about 9 hours.",
@@ -61,6 +65,7 @@ window.PROJECTS = [
   },
   {
     title: "RL Playground",
+    diorama: "maze",
     hook: "Watch reinforcement learning happen in your browser, no install needed.",
     body:
       "An interactive grid world where a Q-learning agent learns by trial and error. Draw walls, lava and coins, then watch the values it learns spread across the grid and change its settings to see what breaks. The small, see-through companion to the Mario AI.",
@@ -77,6 +82,7 @@ window.PROJECTS = [
   },
   {
     title: "Focus Garden",
+    diorama: "garden",
     hook: "A Chrome extension that grows a little garden while you stay focused.",
     body:
       "Block distracting sites while you study, and every finished focus session grows a plant in your garden. Give up early and it wilts. Everything stays on your computer: no accounts, no tracking.",
@@ -92,7 +98,25 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/focus-garden" },
   },
   {
+    title: "Tin Canon",
+    diorama: "birds",
+    hook: "A puzzle game about cooperating with your own past.",
+    body:
+      "You are a wind-up tin bird with one short tune to play. When it ends, it starts again, and your last run plays along beside you as an echo that can hold a door open. Twelve levels in vanilla JavaScript and canvas, with an exhaustive solver that proves each one can be solved and needs its echoes.",
+    status: "live",
+    image: {
+      src: "assets/tin-canon.gif",
+      alt: "The last level of Tin Canon being solved: three tin birds, each holding a door for the next.",
+      width: 640,
+      height: 376,
+    },
+    tags: ["Puzzle", "Canvas", "JavaScript", "Web Audio"],
+    open: { href: "https://suryasreenivasan.github.io/tin-canon/", label: "Play" },
+    source: { href: "https://github.com/suryasreenivasan/tin-canon" },
+  },
+  {
     title: "Tetherlight",
+    diorama: "tether",
     hook: "An original one-button swing game you can play right here in the browser.",
     body:
       "Hold to latch a rope onto the nearest lantern, let go to fling yourself through an endless, randomly built sky. Design, code and sound all from scratch in vanilla JavaScript, canvas and Web Audio.",
@@ -109,6 +133,7 @@ window.PROJECTS = [
   },
   {
     title: "Tetherlight AI lab",
+    diorama: "tether",
     hook: "I built a one-button game, then trained an AI to beat it, live in your browser.",
     body:
       "100 tiny neural networks learn Tetherlight by evolution: the best ones become the parents of the next generation, and you watch it happen in real time. The finished brain passes the 2 km mark on 83% of courses it has never seen; my hand-written autopilot manages 5%. You can race its ghost.",
@@ -125,6 +150,7 @@ window.PROJECTS = [
   },
   {
     title: "Evolvarium",
+    diorama: "tank",
     hook: "Watch natural selection happen, live in your browser.",
     body:
       "Hundreds of creatures with genes for speed, size and sensing compete for food; the ones that leave more babies pass their genes on, with small random mutations. Four guided experiments (speed vs energy, mutation, predators, genetic drift) each show a real trend on live charts in about two minutes, and every run is repeatable from a seed.",
@@ -141,6 +167,7 @@ window.PROJECTS = [
   },
   {
     title: "Fogwhistle CTF",
+    diorama: "lighthouse",
     hook: "A beginner capture-the-flag set in a foggy harbor town.",
     body:
       "12 original web, crypto, forensics and reversing puzzles that run entirely in the browser. Answers are checked by SHA-256, hints cost points, and every solve explains how real systems defend against that trick. Comes with a solver script and a headless-browser test suite.",
@@ -157,6 +184,7 @@ window.PROJECTS = [
   },
   {
     title: "Centsible",
+    diorama: "tuner",
     hook: "A pitch tuner and ear trainer that runs in your browser, accurate to a couple of cents.",
     body:
       "Tune guitar, bass, ukulele, violin, cello or your voice with a pitch detector written from scratch (YIN), then train your ear by singing notes and intervals back for a score. Tested on 1,500 synthetic tones; works offline on your phone, and audio never leaves your device.",
@@ -172,3 +200,10 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/centsible" },
   },
 ];
+
+window.WORKSHOP = {
+  robot: {
+    title: "Practice robot",
+    hook: "I do FTC robotics. This one has mecanum wheels, so it can slide sideways. Take it for a drive.",
+  },
+};

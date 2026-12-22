@@ -1,0 +1,1 @@
+three.js 0.188.0, unmodified files from the official npm package (sha512 checked against the registry). MIT, see LICENSE.
