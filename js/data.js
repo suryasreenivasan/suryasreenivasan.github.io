@@ -74,7 +74,7 @@ window.PROJECTS = [
     status: "live",
     image: {
       src: "assets/redwood-to-atom.jpg",
-      alt: "Four stops on the zoom: a redwood forest, rows of pores on a needle, a leaf cell, and a chlorophyll molecule with its magnesium atom.",
+      alt: "Four stops on the zoom: a misty redwood forest, needles with water drops, a leaf cell full of chloroplasts, and one chloroplast up close.",
       width: 800,
       height: 450,
     },
@@ -97,7 +97,7 @@ window.PROJECTS = [
     },
     tags: ["Physics simulation", "Machine learning", "three.js"],
     open: { href: "https://suryasreenivasan.github.io/pangram-derby/", label: "Open" },
-    trailer: { src: "https://suryasreenivasan.github.io/pangram-derby/docs/trailer.mp4", poster: "trailers/pangram-derby.jpg", seconds: 22 },
+    trailer: { src: "https://suryasreenivasan.github.io/pangram-derby/docs/trailer.mp4", poster: "trailers/pangram-derby.jpg", seconds: 23 },
     source: { href: "https://github.com/suryasreenivasan/pangram-derby" },
   },
   {
@@ -183,7 +183,7 @@ window.PROJECTS = [
     },
     tags: ["JavaScript", "Q-learning", "Canvas"],
     open: { href: "https://suryasreenivasan.github.io/rl-playground/", label: "Open" },
-    trailer: { src: "https://suryasreenivasan.github.io/rl-playground/docs/rl-playground-video.mp4", poster: "trailers/rl-playground.jpg", seconds: 24 },
+    trailer: { src: "https://suryasreenivasan.github.io/rl-playground/docs/rl-playground-video.mp4", poster: "trailers/rl-playground.jpg", seconds: 23 },
     source: { href: "https://github.com/suryasreenivasan/rl-playground" },
   },
   {
@@ -290,7 +290,7 @@ window.PROJECTS = [
     },
     tags: ["Security", "CTF", "JavaScript", "Python"],
     open: { href: "https://suryasreenivasan.github.io/fogwhistle-ctf/", label: "Play" },
-    trailer: { src: "https://suryasreenivasan.github.io/fogwhistle-ctf/docs/explainer.mp4", poster: "trailers/fogwhistle-ctf.jpg", seconds: 24 },
+    trailer: { src: "https://suryasreenivasan.github.io/fogwhistle-ctf/docs/explainer.mp4", poster: "trailers/fogwhistle-ctf.jpg", seconds: 23 },
     source: { href: "https://github.com/suryasreenivasan/fogwhistle-ctf" },
   },
   {
