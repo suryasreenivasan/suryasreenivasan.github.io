@@ -29,16 +29,19 @@ function start() {
   stage.extraShadow = key; // the first thing to go on a slow computer
   const objects = [make.robot, make.arcade, make.garden, make.tuner, make.maze, make.tank, make.lighthouse, make.tether, make.birds].map((f) => f(room));
   const byId = Object.fromEntries(objects.map((o) => [o.id, o]));
-  const hits = objects.map((o) => {
-    const [w, h, d, x, y, z] = o.hit;
+  const hits = objects.flatMap((o) => {
+    o.state = { hot: 0, live: 1 };
+    o.night = (o.night || []).map((l) => ({ l, k: l.isLight ? l.intensity : l.material.opacity }));
+    return (o.hits || [o.hit]).map((box) => target(o, box));
+  });
+  function target(o, [w, h, d, x, y, z]) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d));
     m.position.set(x, y, z);
     m.updateMatrixWorld();
     m.userData.o = o;
-    o.state = { hot: 0, live: 1 };
-    o.night = (o.night || []).map((l) => ({ l, k: l.isLight ? l.intensity : l.material.opacity }));
+    o.last = m;
     return m;
-  });
+  }
 
   let day = 0, dayGoal = 0, live = calm.matches ? 0 : 1, hover = null, focusHover = null, open = null, opener = null, time = 0, sway = 0;
   const applyDay = () => setDay(day);
@@ -49,6 +52,10 @@ function start() {
 
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), v3 = new THREE.Vector3();
   function pick(e) {
+    hits.forEach((h) => {
+      const o = h.userData.o;
+      if (o.follow && h === o.last) { o.follow.getWorldPosition(h.position); h.updateMatrixWorld(); }
+    });
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera(v2.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), stage.camera);
     const list = ray.intersectObjects(hits.filter((h) => byId.tether.group.visible || h.userData.o.id !== "tether"), false);
@@ -134,14 +141,14 @@ function start() {
       dayGoal = dayGoal ? 0 : 1;
       if (!live) day = dayGoal, applyDay();
       document.documentElement.dataset.theme = dayGoal ? "light" : "dark";
-      $("#day").setAttribute("aria-pressed", !!dayGoal);
+      $("#day").setAttribute("aria-label", dayGoal ? "Night time" : "Day time");
       $("#day span").textContent = dayGoal ? "Night" : "Day";
     },
     motion: () => setLive(!live),
   };
   function setLive(on) {
     live = on ? 1 : 0;
-    $("#motion").setAttribute("aria-pressed", !live);
+    $("#motion").setAttribute("aria-label", live ? "Pause motion" : "Play motion");
     $("#motion path").setAttribute("d", live ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z");
     $("#motion span").textContent = live ? "Pause" : "Play";
   }

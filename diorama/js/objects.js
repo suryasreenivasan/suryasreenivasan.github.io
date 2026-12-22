@@ -2,6 +2,7 @@
 //
 // Every object is { id, group, hit: [w,h,d, x,y,z], label: [x,y,z], view, act(), update(dt, s) }
 //   view   where the camera goes: { az, pol, r, at: [x,y,z] }
+//   hits   boxes that react to the pointer; the last one can follow a moving part
 //   act    the short animation played on click
 //   update runs each frame; s.hot is 0..1 (hovered or open), s.live is 0 when motion is paused
 import * as THREE from "three";
@@ -102,7 +103,7 @@ export function robot(room) {
   const route = [[-1.3, 1.3, 0.8], [1.0, 1.2, 1.6], [1.4, -0.4, 3.0], [0, -1.2, 3.14], [-1.4, -1.0, 4.4], [-0.4, 0.2, 5.6]];
   let at = 0, waiting = 0, spin = 0, liftGoal = 0, liftNow = 0;
   const self = {
-    id: "robot",
+    id: "robot", pos,
     hit: [4.9, 0.5, 4.9, FX, 0.25, FZ],
     label: [FX, 1.5, FZ],
     view: { az: 0.35, pol: 0.86, r: 11.5, at: [FX, 0.2, FZ] },
@@ -342,7 +343,7 @@ export function garden(room) {
   return {
     id: "garden", group: g,
     hit: [3.7, 1.3, 0.8, -1.2, 3.9, -3.5], label: [-1.2, 4.75, -3.4],
-    view: { az: 0.22, pol: 1.36, r: 5.6, at: [-1.2, 3.75, -3.5] },
+    view: { az: 0.22, pol: 1.36, r: 5.6, at: [-1.2, 3.75, -3.5], wide: 1.5 },
     act() { age = 0; },
     update(dt, s) {
       t += dt * s.live; age += dt;
@@ -556,8 +557,9 @@ export function tether(room) {
   const swing = (an) => [home[0] + Math.sin(an) * ROPE, home[1] - Math.cos(an) * ROPE];
   return {
     id: "tether", group: g, night: [light],
-    hit: [3.6, 2.6, 0.9, -1.05, 4.4, 0.9], label: [-1.05, 5.75, 1.1],
-    view: { az: 0.18, pol: 1.45, r: 7.2, at: [-1.05, 4.35, 0.9] },
+    // One box per lantern, and one that follows the light.
+    hits: [[0.75, 1.2, 0.75, A[0], 5.0, 0.9], [0.75, 1.2, 0.75, B[0], 5.0, 0.9], [0.55, 0.55, 0.55, 0, 0, 0]], follow: ball, label: [-1.05, 5.75, 1.1],
+    view: { az: 0.18, pol: 1.45, r: 7.2, at: [-1.05, 4.35, 0.9], wide: 1.75 },
     act() { queued = 2; },
     update(dt, s) {
       if (!s.live && !queued && fly < 0 && past.length) return;

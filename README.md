@@ -91,6 +91,8 @@ docs/             README screenshot
 
 ## The workshop
 
+![The workshop: a small model room at night, with a robot, an arcade cabinet, plants, a fish tank and a lighthouse](assets/workshop.jpg)
+
 Every model is built in code from boxes, cylinders and spheres; nothing is downloaded. Some objects really do
 what their project does, in miniature: the maze runs Q-learning, the arcade runner finds its jumps by failing,
 and the wheels of the robot turn the way real mecanum wheels would. Drag to look around, scroll or pinch to zoom,

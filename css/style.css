@@ -277,8 +277,11 @@ h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
   padding: 5rem clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 1.75rem);
   background: linear-gradient(transparent, rgb(12 10 18 / 0.88) 62%);
 }
+@media (min-width: 761px) {
+  .workshop__text { align-self: stretch; justify-content: flex-end; background: linear-gradient(90deg, rgb(12 10 18 / 0.9) 12%, transparent 58%); }
+  .workshop__text > span:not(.btn) { max-width: 30ch; }
+}
 .workshop__text strong { font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; }
-.workshop__text > span:not(.btn) { max-width: 46ch; }
 @media (prefers-reduced-motion: reduce) { .workshop__link img { transition: none; } .workshop__link:hover img { transform: none; } }
 
 /* ---------- sections ---------- */

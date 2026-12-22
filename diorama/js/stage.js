@@ -112,7 +112,7 @@ export class Stage {
     this.w = w; this.h = h;
     this.camera.aspect = w / h;
     // On tall screens, step back until the whole model fits across.
-    const wide = 14.6 / (2 * Math.tan((FOV * Math.PI) / 360) * this.camera.aspect);
+    const wide = 16.2 / (2 * Math.tan((FOV * Math.PI) / 360) * this.camera.aspect);
     const before = this.fit;
     this.fit = Math.max(1, wide / HOME.r);
     if (!this.focused) this.goal.r *= this.fit / before, (this.cam.r *= this.fit / before);
@@ -140,7 +140,7 @@ export class Stage {
     this.focused = !!view;
     const v = view || HOME, g = this.goal;
     // Narrow screens need a little more distance for the same subject.
-    const k = view ? Math.max(1, Math.min(2.1, 1.15 / this.camera.aspect)) : this.fit;
+    const k = view ? clamp((view.wide || 1.1) / this.camera.aspect, 1, 3.6) : this.fit;
     g.az = v.az; g.pol = v.pol; g.r = v.r * k; g.at.set(...v.at);
     if (instant) { this.cam.az = g.az; this.cam.pol = g.pol; this.cam.r = g.r; this.cam.at.copy(g.at); this.fly = null; }
     else this.fly = { t: 0, from: { az: this.cam.az, pol: this.cam.pol, r: this.cam.r, at: this.cam.at.clone() } };
