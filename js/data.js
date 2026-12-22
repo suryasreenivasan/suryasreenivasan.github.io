@@ -186,7 +186,7 @@ window.PROJECTS = [
     },
     tags: ["Canvas", "JavaScript", "Web Audio"],
     open: { href: "https://suryasreenivasan.github.io/tetherlight/", label: "Play" },
-    trailer: { src: "https://suryasreenivasan.github.io/tetherlight/assets/explainer.mp4", poster: "trailers/tetherlight.jpg", seconds: 24 },
+    trailer: { src: "https://suryasreenivasan.github.io/tetherlight/assets/explainer.mp4", poster: "trailers/tetherlight.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/tetherlight" },
   },
   {
