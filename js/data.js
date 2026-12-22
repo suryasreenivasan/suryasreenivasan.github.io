@@ -87,15 +87,15 @@ window.PROJECTS = [
     title: "Pangram Derby",
     hook: "26 letters taught themselves to walk. Now they race.",
     body:
-      "Every letter from A to Z is a physical creature with hinges and muscles, in a physics engine written from scratch. Each one practiced crossing a room by trial and error, and 23 of the 26 learned to do it. Race them all, or teach one yourself in the browser.",
+      "Every letter from A to Z is a physical creature with hinges and muscles, in a physics engine written from scratch. Each one practiced crossing a room by trial and error, and 23 of the 26 learned to do it. Watch 24 tries of a letter flop and improve, see all 26 learn side by side, then race them.",
     status: "live",
     image: {
       src: "assets/pangram-derby.jpg",
-      alt: "All 26 letters racing across a bumpy floor, each in its own lane.",
+      alt: "Chunky 3D letters with eyes tumbling across a patterned carpet, with the K in the lead.",
       width: 800,
       height: 450,
     },
-    tags: ["Physics simulation", "Machine learning", "Canvas"],
+    tags: ["Physics simulation", "Machine learning", "three.js"],
     open: { href: "https://suryasreenivasan.github.io/pangram-derby/", label: "Open" },
     trailer: { src: "https://suryasreenivasan.github.io/pangram-derby/docs/trailer.mp4", poster: "trailers/pangram-derby.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/pangram-derby" },
@@ -155,11 +155,11 @@ window.PROJECTS = [
     title: "Strafe Lab",
     hook: "Plan a robot's autonomous routine, simulate it, and export the Java.",
     body:
-      "Draw a routine for an FTC robot, watch a simulated mecanum drivetrain try to follow it within 30 seconds, then export code for Pedro Pathing 3. The export compiles against the real library, and its paths match to within 0.05 degrees. Not yet tested on a real robot.",
+      "Draw a routine for an FTC robot on the BIOBUZZ field, for either alliance, watch a simulated mecanum drivetrain try to follow it within 30 seconds, then export code for Pedro Pathing 3. The export compiles against the real library, and its paths match to within 0.05 degrees. Not yet tested on a real robot.",
     status: "live",
     image: {
       src: "assets/strafe-lab.jpg",
-      alt: "Strafe Lab: a planned path and the simulated robot's track on a top-down field, with a step list.",
+      alt: "Strafe Lab: a planned path and the simulated robot's track on the BIOBUZZ field, with a step list.",
       width: 800,
       height: 450,
     },
@@ -171,15 +171,15 @@ window.PROJECTS = [
   {
     title: "RL Playground",
     diorama: "maze",
-    hook: "Watch reinforcement learning happen in your browser, no install needed.",
+    hook: "Help Pip, who has never seen a flag or lava, learn six islands by trial and error.",
     body:
-      "An interactive grid world where a Q-learning agent learns by trial and error. Draw walls, lava and coins, then watch the values it learns spread across the grid and change its settings to see what breaks. The small, see-through companion to the Mario AI.",
+      "A game about how machines learn. As Pip practises, good tiles grow into green hills and bad ones sink, so you can see what it has worked out. Earn 18 stars, find 10 hidden field notes, and build your own island. The small, see-through companion to the Mario AI.",
     status: "live",
     image: {
       src: "assets/rl-playground.gif",
-      alt: "A grid world where an agent learns to reach a goal; colored cells show how valuable it thinks each square is.",
-      width: 640,
-      height: 256,
+      alt: "Pip, a small purple blob, learning its way through a maze on an island; the path to the flag has grown into green hills.",
+      width: 800,
+      height: 480,
     },
     tags: ["JavaScript", "Q-learning", "Canvas"],
     open: { href: "https://suryasreenivasan.github.io/rl-playground/", label: "Open" },
@@ -284,7 +284,7 @@ window.PROJECTS = [
     status: "live",
     image: {
       src: "assets/fogwhistle.jpg",
-      alt: "The Fogwhistle CTF home page: a lighthouse shining into the fog beside the heading 'Something is hiding in the fog' and a progress panel showing 5 of 12 flags.",
+      alt: "The Fogwhistle CTF home page: a lighthouse shining into the fog beside the heading 'Something is hiding in the fog', with a progress panel showing 5 of 12 flags.",
       width: 800,
       height: 420,
     },
