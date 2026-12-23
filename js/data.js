@@ -293,7 +293,7 @@ window.PROJECTS = [
     },
     tags: ["Chrome extension", "Manifest V3", "JavaScript"],
     open: { href: "https://github.com/suryasreenivasan/focus-garden#install-unpacked", label: "Install" },
-    trailer: { src: "trailers/focus-garden.mp4", poster: "trailers/focus-garden.jpg", seconds: 68 },
+    trailer: { src: "trailers/focus-garden.mp4", poster: "trailers/focus-garden.jpg", seconds: 71 },
     source: { href: "https://github.com/suryasreenivasan/focus-garden" },
   },
   {
