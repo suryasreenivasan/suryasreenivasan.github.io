@@ -80,6 +80,7 @@ window.PROJECTS = [
     },
     tags: ["3D game", "Car physics", "three.js"],
     open: { href: "https://suryasreenivasan.github.io/lanternslide/", label: "Play" },
+    trailer: { src: "https://suryasreenivasan.github.io/lanternslide/docs/trailer.mp4", poster: "trailers/lanternslide.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/lanternslide" },
   },
   {
