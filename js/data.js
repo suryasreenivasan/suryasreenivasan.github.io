@@ -287,9 +287,9 @@ window.PROJECTS = [
     status: "live",
     image: {
       src: "assets/focus-garden.jpg",
-      alt: "The Focus Garden game screen: a sunny garden with plots of smiling potted plants, pets on the grass, and buttons for the shop, farm and kitchen.",
+      alt: "Potted plants from the Focus Garden game up close: a flytrap, a smiling star tree and a glowing bluebell, each with a name tag and a little shovel.",
       width: 800,
-      height: 420,
+      height: 450,
     },
     tags: ["Chrome extension", "Manifest V3", "JavaScript"],
     open: { href: "https://github.com/suryasreenivasan/focus-garden#install-unpacked", label: "Install" },
