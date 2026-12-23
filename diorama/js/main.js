@@ -15,13 +15,23 @@ const AGAIN = {
   tether: "Let go again", tuner: "Pluck a string", maze: "Forget and relearn", birds: "Play the tune",
 };
 
-try {
-  start();
-} catch (e) {
-  // No WebGL, or it failed: the picture and the list below stay.
-  root.classList.remove("is-live");
-  console.info("The 3D workshop could not start, showing the picture instead:", e.message);
-}
+// Building the room keeps the browser busy for a moment, so let "Building the workshop…" appear first.
+// The timer is for hidden tabs, which don't draw.
+let begun = false;
+const begin = () => {
+  if (begun) return;
+  begun = true;
+  try {
+    start();
+  } catch (e) {
+    // The picture and the list below stay.
+    const gl = document.createElement("canvas").getContext("webgl2");
+    window.workshopFailed(gl ? "The 3D version ran into a problem, so here is a picture. Reloading may help." : "The 3D version needs WebGL, which isn’t available here, so here is a picture.");
+    console.info("The 3D workshop could not start, showing the picture instead:", e.message);
+  }
+};
+requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(begin)));
+setTimeout(begin, 1000);
 
 function start() {
   const stage = new Stage(canvas), { scene } = stage;
@@ -46,6 +56,7 @@ function start() {
   let day = 0, dayGoal = 0, live = calm.matches ? 0 : 1, hover = null, focusHover = null, open = null, opener = null, time = 0, sway = 0;
   const applyDay = () => setDay(day);
   applyDay();
+  root.classList.remove("is-loading");
   root.classList.add("is-live");
 
   /* ---------- choosing an object ---------- */
@@ -295,7 +306,7 @@ function start() {
   resize();
   stage.goTo(null, true);
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(root);
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); root.classList.remove("is-live"); });
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); window.workshopFailed("The 3D view stopped, so here is a picture. Reloading may bring it back."); });
   canvas.addEventListener("webglcontextrestored", () => root.classList.add("is-live"));
   function frame(now) {
     requestAnimationFrame(frame);

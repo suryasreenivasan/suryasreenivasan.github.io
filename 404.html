@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Surya Sreenivasan</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <!-- Addresses start with / because this page can be shown at any depth. -->
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/" aria-label="Surya Sreenivasan, home page">
+        <span class="brand__mark" aria-hidden="true">▸</span>
+        <span class="brand__name" data-site="handle">suryasreenivasan</span>
+      </a>
+      <nav aria-label="Site">
+        <ul class="nav">
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/diorama/">Workshop</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#links">Links</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light/dark">
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap lost">
+    <p class="eyebrow">404</p>
+    <h1>This attempt missed the flag.</h1>
+    <p>There is no page at this address. It may have moved, or the link may have a typo.</p>
+    <p class="lost__links">
+      <a class="btn btn--solid" href="/">Go to the home page</a>
+      <a class="btn" href="/#projects">See the projects</a>
+      <a class="btn" href="/diorama/">Visit the workshop</a>
+    </p>
+  </main>
+</body>
+</html>

@@ -156,7 +156,7 @@
     else if (player && player.dialog.open) player.dialog.close();
   }
 
-  function trailerButton(p) {
+  function trailerButton(p, short) {
     if (!p.trailer || !p.trailer.src) return null;
     // Without <dialog> support the link simply opens the video itself.
     var canDialog = typeof HTMLDialogElement === "function";
@@ -164,22 +164,43 @@
       class: "btn btn--trailer",
       href: canDialog ? TRAILER_HASH + slug(p.title) : p.trailer.src,
       "aria-label": "Watch trailer: " + p.title + (p.trailer.seconds ? ", " + p.trailer.seconds + " seconds" : ""),
-      text: "Watch trailer",
+      text: short ? "Trailer" : "Watch trailer",
     });
   }
 
-  function buildCard(p) {
+  // A short silent clip with a still picture behind it. It only plays by itself
+  // for people who haven't asked for less motion, and it can always be paused.
+  function clip(p) {
+    var video = el("video", {
+      src: p.image.video, poster: p.image.src, "aria-label": p.image.alt || p.title,
+      controls: "", loop: "", playsinline: "", preload: "none",
+      width: p.image.width || 800, height: p.image.height || 450,
+    });
+    video.muted = true;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!calm.matches) {
+      var started = video.play();
+      if (started && started.catch) started.catch(function () {});
+    }
+    if (calm.addEventListener) calm.addEventListener("change", function () { if (calm.matches) video.pause(); });
+    return video;
+  }
+
+  function buildCard(p, lead) {
     var soon = p.status === "soon";
+    var small = !p.featured;
     var id = "p-" + slug(p.title);
-    var classes = "card" + (p.featured ? " card--featured" : "") + (soon ? " card--soon" : "");
+    var classes = "card" + (lead ? " card--lead" : "") + (small ? " card--small" : "") + (soon ? " card--soon" : "");
 
     var media;
-    if (p.image && p.image.src) {
+    if (p.image && p.image.video) {
+      media = el("div", { class: "card__media" }, [clip(p)]);
+    } else if (p.image && p.image.src) {
       media = el("div", { class: "card__media" }, [
         el("img", {
           src: p.image.src,
           alt: p.image.alt || "",
-          loading: p.featured ? "eager" : "lazy",
+          loading: "lazy",
           decoding: "async",
           width: p.image.width || 800,
           height: p.image.height || 450,
@@ -190,7 +211,7 @@
     }
 
     var head = el("div", { class: "card__head" }, [
-      el("h3", { id: id, class: "card__title", text: p.title }),
+      el(small ? "h4" : "h3", { id: id, class: "card__title", text: p.title }),
       soon ? el("span", { class: "badge", text: "coming soon" }) : null,
     ]);
 
@@ -223,17 +244,28 @@
     var source = p.source || {};
     var actions = el("div", { class: "card__actions" }, [
       linkOrDisabled(open.href, open.label || "Open", "btn btn--solid"),
-      trailerButton(p),
+      p.extra && p.extra.href ? el("a", { class: "btn", href: p.extra.href, text: p.extra.label }) : null,
+      trailerButton(p, small),
       linkOrDisabled(source.href, "Source", "btn"),
-      p.extra && p.extra.href ? el("a", { class: "card__extra", href: p.extra.href, text: p.extra.label }) : null,
     ]);
+
+    var more = p.body
+      ? el("details", { class: "more" }, [
+          el("summary", null, [
+            el("span", { class: "more__open", text: "Read more" }),
+            el("span", { class: "more__close", text: "Show less" }),
+            el("span", { class: "visually-hidden", text: " about " + p.title }),
+          ]),
+          el("p", { class: "card__text", text: p.body }),
+          tags,
+        ])
+      : tags;
 
     var body = el("div", { class: "card__body" }, [
       head,
       el("p", { class: "card__hook", text: p.hook }),
-      el("p", { class: "card__text", text: p.body }),
       stats,
-      tags,
+      more,
       actions,
     ]);
 
@@ -241,10 +273,18 @@
   }
 
   var cards = document.getElementById("cards");
-  if (cards) {
+  var moreCards = document.getElementById("more-cards");
+  if (cards && moreCards) {
+    var lead = true;
     PROJECTS.forEach(function (p) {
-      cards.appendChild(buildCard(p));
+      if (p.featured) {
+        cards.appendChild(buildCard(p, lead));
+        lead = false;
+      } else {
+        moreCards.appendChild(buildCard(p, false));
+      }
     });
+    document.getElementById("more-projects").hidden = !moreCards.children.length;
   }
 
   /* ---------- theme toggle ---------- */
