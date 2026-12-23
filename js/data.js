@@ -154,22 +154,6 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/emberwell" },
   },
   {
-    title: "Emberwell",
-    hook: "A spinning black hole you can fly around.",
-    body:
-      "Every ray of light follows Einstein's equations, and so do up to 5.2 million glowing particles. The shadow, the ring of light and the bent stars all come out of the maths. A ten-stop tour explains the science, and you can change the spin, switch effects off, or launch your own light.",
-    status: "live",
-    image: {
-      src: "assets/emberwell.jpg",
-      alt: "A spinning black hole: a bright disk of gas, with its far side bent up over a dark shadow.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["WebGL", "Physics simulation", "Relativity"],
-    open: { href: "https://suryasreenivasan.github.io/emberwell/", label: "Open" },
-    source: { href: "https://github.com/suryasreenivasan/emberwell" },
-  },
-  {
     title: "Redwood to Atom",
     hook: "One continuous zoom from a redwood forest to a single atom.",
     body:
