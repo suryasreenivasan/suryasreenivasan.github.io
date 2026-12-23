@@ -151,6 +151,7 @@ window.PROJECTS = [
     },
     tags: ["WebGL", "Physics simulation", "Relativity"],
     open: { href: "https://suryasreenivasan.github.io/emberwell/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/emberwell/docs/trailer.mp4", poster: "trailers/emberwell.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/emberwell" },
   },
   {
