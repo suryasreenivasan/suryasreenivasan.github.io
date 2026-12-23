@@ -29,6 +29,9 @@ Almost everything lives in [`js/data.js`](js/data.js):
 A project with `diorama: "tank"` (or another object's name) also appears in the 3D workshop, with the
 same title, one-liner and links. `WORKSHOP` holds the text for the robot, which has no project of its own.
 
+`featured: true` puts a project in the big cards at the top; everything else becomes a small
+card under "More projects". The long `body` text sits behind "Read more".
+
 To turn a "coming soon" card into a real one: change `status: "soon"` to `"live"`, fill in
 `open.href` and `source.href`, and optionally add an `image` (put the file in `assets/`).
 
@@ -75,6 +78,7 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as they are.
 
 ```
 index.html        page layout and fallback text
+404.html          shown for addresses that do not exist
 css/style.css     all styles, light and dark themes
 js/data.js        site text, links and project list (edit this)
 js/main.js        builds the cards and links, theme toggle

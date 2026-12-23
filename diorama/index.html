@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The workshop · Surya Sreenivasan</title>
   <meta name="description" content="A tiny 3D workshop you can turn around and poke at. Every object in it is one of Surya Sreenivasan's projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The workshop · Surya Sreenivasan">
+  <meta property="og:description" content="A tiny 3D workshop you can turn around and poke at. Every object in it is one of my projects.">
+  <meta property="og:url" content="https://suryasreenivasan.github.io/diorama/">
+  <meta property="og:image" content="https://suryasreenivasan.github.io/assets/og-workshop.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A model of a small workshop at night, with a robot, an arcade cabinet, plants, a fish tank and a lighthouse.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#15131d">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
@@ -12,7 +21,17 @@
   <script src="../js/data.js" defer></script>
   <script src="js/list.js" defer></script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
-  <script type="module" src="js/main.js"></script>
+  <script>
+    // Ready before the 3D code arrives, so the page can always say what is going on.
+    function workshopFailed(why) {
+      var stage = document.getElementById("stage"), text = document.getElementById("state");
+      if (!stage || !text) return addEventListener("DOMContentLoaded", function () { workshopFailed(why); });
+      stage.classList.remove("is-live", "is-loading");
+      text.textContent = "Everything in here is something I made. " + why + " The links are below.";
+    }
+  </script>
+  <script type="module" src="js/main.js" onerror="workshopFailed('The 3D version didn’t load, so here is a picture. Reloading may help.')"></script>
+  <script nomodule>workshopFailed("The 3D version needs a newer browser, so here is a picture.");</script>
 </head>
 <body>
   <a class="skip" href="#dock">Skip to the objects</a>
@@ -40,7 +59,11 @@
       <div class="stage__intro">
         <h1 id="stage-title">The workshop</h1>
         <p class="only-live">Everything in here is something I made. Drag to look around, click a thing to try it.</p>
-        <p class="only-still">Everything in here is something I made. The 3D version needs WebGL, so here is a picture. The links are below.</p>
+        <p class="only-still" id="state" role="status">Everything in here is something I made. The 3D version needs JavaScript, so here is a picture.</p>
+        <script>
+          document.getElementById("stage").classList.add("is-loading");
+          document.getElementById("state").textContent = "Building the workshop…";
+        </script>
       </div>
 
       <div class="tip" id="tip" aria-hidden="true"></div>

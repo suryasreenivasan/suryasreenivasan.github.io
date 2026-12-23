@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Surya Sreenivasan · projects</title>
-  <meta name="description" content="Projects by Surya Sreenivasan: an AI that taught itself Super Mario Bros. 1-1 from pixels, and more on the way.">
+  <meta name="description" content="AI, games, simulations and tools by Surya Sreenivasan, including an AI that taught itself Super Mario Bros. 1-1 from pixels.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Surya Sreenivasan · projects">
+  <meta property="og:description" content="AI, games, simulations and tools by Surya Sreenivasan, including an AI that taught itself Super Mario Bros. 1-1 from pixels.">
+  <meta property="og:url" content="https://suryasreenivasan.github.io/">
+  <meta property="og:image" content="https://suryasreenivasan.github.io/assets/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The home page: a learning curve climbing to a flag, beside the name Surya Sreenivasan.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)">
@@ -89,10 +98,14 @@
     <section class="projects wrap" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p class="section-head__note">All of them are live, and the code is open.</p>
+        <p class="section-head__note">Most run right in your browser. Mario AI needs Google Colab, and Focus Garden needs installing. All the code is open.</p>
       </div>
       <!-- Cards are built from the PROJECTS list in js/data.js -->
-      <div class="cards" id="cards" aria-live="polite"></div>
+      <div class="cards" id="cards"></div>
+      <div id="more-projects" hidden>
+        <h3 class="more-title">More projects</h3>
+        <div class="cards cards--small" id="more-cards"></div>
+      </div>
       <noscript>
         <p class="noscript">This list needs JavaScript. You can browse everything on
         <a href="https://github.com/suryasreenivasan">GitHub</a>.</p>

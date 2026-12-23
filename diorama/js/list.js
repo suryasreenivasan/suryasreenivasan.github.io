@@ -11,6 +11,7 @@
     mine.forEach(function (p, i) {
       if (p.open && p.open.href) links.push({ href: p.open.href, label: i ? p.title : p.open.label || "Open", name: p.title + ": " + (p.open.label || "Open") });
       if (!i && p.source && p.source.href) links.push({ href: p.source.href, label: "Source", name: p.title + ": source code" });
+      if (!i && p.extra && p.extra.href) links.push({ href: p.extra.href, label: p.extra.label, name: p.title + ": " + p.extra.label });
     });
     return { id: id, title: first.title, hook: first.hook, links: links };
   }).filter(Boolean);
