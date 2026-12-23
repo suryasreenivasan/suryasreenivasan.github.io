@@ -67,6 +67,22 @@ window.PROJECTS = [
     },
   },
   {
+    title: "Lanternslide",
+    hook: "A drifting game where your flame only burns while you slide.",
+    body:
+      "Drift down a mountain road at night and light the lanterns as you slide past. Hit a wall hard or spin, and the flame blows out, along with everything you haven't kept. It has five roads, medals and a ghost of your best run, with car physics, graphics and sound all made in code.",
+    status: "live",
+    image: {
+      src: "assets/lanternslide.jpg",
+      alt: "A car with a tall flame on its roof slides around a moonlit mountain bend, past glowing round lanterns.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["3D game", "Car physics", "three.js"],
+    open: { href: "https://suryasreenivasan.github.io/lanternslide/", label: "Play" },
+    source: { href: "https://github.com/suryasreenivasan/lanternslide" },
+  },
+  {
     title: "Redwood to Atom",
     hook: "One continuous zoom from a redwood forest to a single atom.",
     body:
