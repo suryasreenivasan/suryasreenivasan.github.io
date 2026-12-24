@@ -84,6 +84,23 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/take-apart" },
   },
   {
+    title: "Holdfast",
+    hook: "Send a hurricane at a house, the Golden Gate Bridge or the Burj Khalifa, and see what holds them up.",
+    body:
+      "Pick wind, rain, a hurricane, lightning, heat, snow or fog, and the camera flies to the parts that deal with it. It explains 23 design features in plain words, with sources, and lets you take 13 of them away: without its roof straps, the house loses its roof. It explains how the parts work and doesn't predict real damage.",
+    status: "live",
+    featured: true,
+    image: {
+      src: "assets/holdfast.jpg",
+      alt: "The Golden Gate Bridge in 3D, its red towers and deck standing above a low layer of fog.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["three.js", "Engineering", "Education"],
+    open: { href: "https://suryasreenivasan.github.io/holdfast/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/holdfast" },
+  },
+  {
     title: "Pangram Derby",
     hook: "26 letters taught themselves to walk. Now they race.",
     body:
@@ -177,6 +194,7 @@ window.PROJECTS = [
     body:
       "Every ray of light follows Einstein's equations, and so do up to 5.2 million glowing particles. The shadow, the ring of light and the bent stars all come out of the maths. A ten-stop tour explains the science, and you can change the spin, switch effects off, or launch your own light.",
     status: "live",
+    featured: true,
     image: {
       src: "assets/emberwell.jpg",
       alt: "A spinning black hole: a bright disk of gas, with its far side bent up over a dark shadow.",
