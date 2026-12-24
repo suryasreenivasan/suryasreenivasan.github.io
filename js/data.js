@@ -85,14 +85,14 @@ window.PROJECTS = [
   },
   {
     title: "Holdfast",
-    hook: "Send a hurricane at a house, the Golden Gate Bridge or the Burj Khalifa, and see what holds them up.",
+    hook: "Send a hurricane, an earthquake or a tsunami at a house, the Golden Gate Bridge or the Burj Khalifa.",
     body:
-      "Pick wind, rain, a hurricane, lightning, heat, snow or fog, and the camera flies to the parts that deal with it. It explains 23 design features in plain words, with sources, and lets you take 13 of them away: without its roof straps, the house loses its roof. It explains how the parts work and doesn't predict real damage.",
+      "Turn it up and things break: the house collapses piece by piece, the bridge loses its road and the tower sheds its glass. Restore puts it all back. The earthquake is a real recording from 1940, and there are five short films rendered in Blender. It also explains 29 design features in plain words, with sources. The damage is an example, not a prediction.",
     status: "live",
     featured: true,
     image: {
       src: "assets/holdfast.jpg",
-      alt: "The Golden Gate Bridge in 3D, its red towers and deck standing above a low layer of fog.",
+      alt: "A blue house collapsing in an earthquake, walls and roof falling into a cloud of dust.",
       width: 800,
       height: 450,
     },
