@@ -138,6 +138,40 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/strafe-lab" },
   },
   {
+    title: "Carry the One",
+    hook: "Build a working calculator out of switches, one wire at a time.",
+    body:
+      "Start with two switches and a lamp, and eight steps later you have a machine that adds any two numbers up to 15, made only from parts you wired yourself. Each step asks for a guess, then shows why. To finish, find the broken carry in a closed calculator using nothing but sums.",
+    status: "live",
+    featured: true,
+    image: {
+      src: "assets/carry-the-one.jpg",
+      alt: "Four adder boxes joined by glowing orange wires, with lamps lit to show that 7 plus 6 is 13.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["Education", "Logic circuits", "JavaScript"],
+    open: { href: "https://suryasreenivasan.github.io/carry-the-one/", label: "Start building" },
+    source: { href: "https://github.com/suryasreenivasan/carry-the-one" },
+  },
+  {
+    title: "Second Arrival",
+    hook: "Learn to find an earthquake by reading its waves.",
+    body:
+      "Every earthquake sends out a fast wave and a slow one, and the wait between them tells you how far away it was. Read the lines from three towns and only one place fits. Then a new earthquake strikes, and you find it without help. The map is invented, but the method is the real one.",
+    status: "live",
+    featured: true,
+    image: {
+      src: "assets/second-arrival.jpg",
+      alt: "A map where three circles cross at one place, above seismograph lines marked P and S.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["Education", "Earth science", "JavaScript"],
+    open: { href: "https://suryasreenivasan.github.io/second-arrival/", label: "Find the earthquake" },
+    source: { href: "https://github.com/suryasreenivasan/second-arrival" },
+  },
+  {
     title: "Emberwell",
     hook: "A spinning black hole you can fly around.",
     body:
@@ -153,6 +187,70 @@ window.PROJECTS = [
     open: { href: "https://suryasreenivasan.github.io/emberwell/", label: "Open" },
     trailer: { src: "https://suryasreenivasan.github.io/emberwell/docs/trailer.mp4", poster: "trailers/emberwell.jpg", seconds: 22 },
     source: { href: "https://github.com/suryasreenivasan/emberwell" },
+  },
+  {
+    title: "Rainwright",
+    hook: "Raise a mountain and watch rain carve rivers into it.",
+    body:
+      "Land pushes up out of the sea, water finds its way down, and a smooth hump grows ridges, valleys and branching rivers. Point anywhere to see where the rain that falls there will go, and all the land that shares its river. You can also raise land, sink it or paint hard rock.",
+    status: "live",
+    image: {
+      src: "assets/rainwright.jpg",
+      alt: "A block of sea with a green island on it, its grey peaks cut by branching river valleys.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["WebGL", "Simulation", "Geography"],
+    open: { href: "https://suryasreenivasan.github.io/rainwright/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/rainwright" },
+  },
+  {
+    title: "Sixfold",
+    hook: "Grow a snowflake by steering the weather it falls through.",
+    body:
+      "Dry, cold air gives plain hexagons, and damp air near -15 °C gives feathery ferns. Nothing about the shape is drawn or stored: it grows one cell of ice at a time, from rules about water vapour freezing and melting.",
+    status: "live",
+    image: {
+      src: "assets/sixfold.jpg",
+      alt: "A six-armed snow crystal glowing blue against a violet sky.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["WebGL", "Simulation", "Physics"],
+    open: { href: "https://suryasreenivasan.github.io/sixfold/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/sixfold" },
+  },
+  {
+    title: "Hushlines",
+    hook: "Draw a metal plate, make it sing, and see the shape of the sound.",
+    body:
+      "Sand jumps off the parts of the plate that shake and settles on the thin lines that stay still. Every shape has its own notes and patterns, worked out from the physics while you wait. People first saw this in the 1780s, with a violin bow and a brass plate.",
+    status: "live",
+    image: {
+      src: "assets/hushlines.jpg",
+      alt: "A dark metal plate shaped like a fiddle, with pale sand gathered into curving lines.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["Physics simulation", "WebGL", "Web Audio"],
+    open: { href: "https://suryasreenivasan.github.io/hushlines/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/hushlines" },
+  },
+  {
+    title: "Keepsake",
+    hook: "A penalty shoot-out against a goalkeeper who learns your habits.",
+    body:
+      "Before every kick, a small wooden keeper writes down where he thinks you will shoot, and the more you play, the better he knows you. After 20 kicks he shows you his notebook of your habits. The way to win is to be unpredictable, which is harder than it sounds.",
+    status: "live",
+    image: {
+      src: "assets/keepsake.jpg",
+      alt: "A wooden artist's figure dives across a small goal on a desk to stop the ball.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["Game", "Machine learning", "WebGL"],
+    open: { href: "https://suryasreenivasan.github.io/keepsake/", label: "Play" },
+    source: { href: "https://github.com/suryasreenivasan/keepsake" },
   },
   {
     title: "Redwood to Atom",
