@@ -381,7 +381,7 @@ window.PROJECTS = [
     diorama: "birds",
     hook: "A puzzle game about cooperating with your own past.",
     body:
-      "You are a wind-up tin bird with one short tune to play. When it ends, it starts again, and your last run plays along beside you as an echo that can hold a door open. Twelve levels in vanilla JavaScript and canvas, with an exhaustive solver that proves each one can be solved and needs its echoes.",
+      "You are a wind-up tin bird with one short tune to play. When it ends, it starts again, and your last run plays along beside you as an echo that can hold a door open. Twenty-four levels in vanilla JavaScript and canvas, with an exhaustive solver that proves each one can be solved and needs its echoes.",
     status: "live",
     image: {
       src: "trailers/tin-canon.jpg",
