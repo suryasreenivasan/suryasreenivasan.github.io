@@ -295,7 +295,7 @@ window.PROJECTS = [
     status: "live",
     image: {
       src: "assets/lanternslide.jpg",
-      alt: "A car with a tall flame on its roof slides around a moonlit mountain bend, past glowing round lanterns.",
+      alt: "A car with a tall flame on its roof slides around a mountain bend at night, past glowing round lanterns.",
       width: 800,
       height: 450,
     },
