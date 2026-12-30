@@ -12,20 +12,12 @@
   <meta property="og:image" content="https://suryasreenivasan.github.io/assets/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The home page: a learning curve climbing to a flag, beside the name Surya Sreenivasan.">
+  <meta property="og:image:alt" content="A watch taken to pieces on a dark background, with the name Surya Sreenivasan in large letters.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111311" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/hero.jpg" as="image">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Set the saved theme before the page paints, so there is no flash. -->
-  <script>
-    try {
-      var t = localStorage.getItem("theme");
-      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -34,110 +26,89 @@
 
   <header class="topbar">
     <div class="wrap topbar__inner">
-      <a class="brand" href="#top" aria-label="Back to top">
-        <span class="brand__mark" aria-hidden="true">▸</span>
-        <span class="brand__name" data-site="handle">suryasreenivasan</span>
-      </a>
+      <a class="brand" href="#top" aria-label="Surya Sreenivasan, back to top">Surya Sreenivasan</a>
       <nav aria-label="Sections">
         <ul class="nav">
           <li><a href="#projects">Projects</a></li>
           <li><a href="diorama/">Workshop</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#links">Links</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light/dark">
-        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
-      </button>
+      <a class="topbar__end" href="https://github.com/suryasreenivasan">GitHub</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero__text">
-        <p class="eyebrow">student · builder · trial-and-error enthusiast</p>
-        <h1 id="hero-title" data-site="name">Surya Sreenivasan</h1>
-        <p class="hero__lead" data-site="tagline">I build programs that get better by failing a lot, and write down what I learn along the way.</p>
-        <p class="hero__cta">
-          <a class="btn btn--solid" href="#projects">See the projects</a>
-          <a class="btn" href="https://github.com/suryasreenivasan">GitHub profile</a>
-        </p>
+      <div class="hero__frame">
+        <video class="hero__film" id="film" src="assets/hero.mp4" poster="assets/hero.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Silent clip of five of my projects: a watch in pieces, a wave hitting a bridge, a drifting car, a black hole and a redwood forest."></video>
+        <div class="hero__text">
+          <h1 id="hero-title" data-site="name">Surya Sreenivasan</h1>
+          <p class="hero__lead" data-site="tagline">I build programs that get better by failing a lot, and write down what I learn along the way.</p>
+        </div>
+        <button class="hero__button" id="film-button" type="button" aria-label="Play or pause the clip" hidden>Play</button>
       </div>
-
-      <figure class="hero__chart" aria-labelledby="hero-chart-cap">
-        <svg viewBox="0 0 320 200" role="img" aria-labelledby="hero-chart-title">
-          <title id="hero-chart-title">Sketch of a learning curve: a jagged line that starts low, stalls, and climbs to a flag at the top right.</title>
-          <g class="grid" aria-hidden="true">
-            <path d="M30 20V170H305"/>
-            <path class="grid__dash" d="M30 32H305"/>
-          </g>
-          <path class="curve" pathLength="1" d="M30 165 L48 160 L62 163 L76 150 L90 154 L104 148 L118 152 L132 128 L146 136 L160 118 L172 124 L186 96 L200 108 L214 84 L228 92 L240 66 L254 74 L268 52 L282 58 L296 34"/>
-          <g class="flag" aria-hidden="true">
-            <path d="M296 34V12"/>
-            <path class="flag__cloth" d="M296 12h14l-4 5 4 5h-14z"/>
-          </g>
-          <text x="34" y="190" class="axis">attempts →</text>
-          <text x="40" y="28" class="axis">goal</text>
-        </svg>
-        <figcaption id="hero-chart-cap">Most of my projects look like this from the inside.</figcaption>
-      </figure>
     </section>
 
-    <section class="workshop wrap" aria-labelledby="workshop-title">
-      <a class="workshop__link" href="diorama/">
-        <img src="assets/workshop.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
-        <span class="workshop__text">
-          <strong id="workshop-title">Step into the workshop</strong>
-          <span>A tiny 3D room where every object is one of my projects. Turn it around, feed the fish, drive the robot.</span>
-          <span class="btn btn--solid">Look around</span>
-        </span>
-      </a>
-    </section>
-
-    <section class="projects wrap" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">Projects</h2>
-        <p class="section-head__note">Most run right in your browser. Mario AI needs Google Colab, and Focus Garden needs installing. All the code is open.</p>
-      </div>
-      <!-- Cards are built from the PROJECTS list in js/data.js -->
-      <div class="cards" id="cards"></div>
-      <div id="more-projects" hidden>
-        <h3 class="more-title">More projects</h3>
-        <div class="cards cards--small" id="more-cards"></div>
-      </div>
+    <section class="wrap" id="projects" aria-labelledby="projects-title">
+      <h2 class="visually-hidden" id="projects-title">Projects</h2>
+      <!-- Built from the PROJECTS list in js/data.js: the ones with a tile go here -->
+      <div class="wall" id="wall"></div>
       <noscript>
         <p class="noscript">This list needs JavaScript. You can browse everything on
         <a href="https://github.com/suryasreenivasan">GitHub</a>.</p>
       </noscript>
+
+      <article class="tile tile--full" aria-labelledby="workshop-title">
+        <div class="tile__media tile__media--tall">
+          <img src="assets/workshop.jpg" alt="A model of a small workshop at night, with a robot, an arcade cabinet, plants, a fish tank and a lighthouse." width="1600" height="900" loading="lazy" decoding="async">
+          <h3 class="tile__title" id="workshop-title"><a href="diorama/">The workshop</a></h3>
+        </div>
+        <p class="tile__hook">A tiny 3D room where every object is one of my projects. Turn it around, feed the fish, drive the robot.</p>
+        <p class="links-row"><a href="diorama/">Look around</a></p>
+      </article>
     </section>
 
-    <section class="about wrap" id="about" aria-labelledby="about-title">
-      <div class="section-head">
-        <h2 id="about-title">About</h2>
+    <section class="more" id="more" aria-labelledby="more-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="more-title">More projects</h2>
+          <p>Most run right in your browser. Focus Garden needs installing. All the code is open.</p>
+        </div>
+        <!-- The projects without a tile go here -->
+        <div id="list"></div>
       </div>
-      <div class="about__body">
-        <p class="about__bio" data-site="bio">I teach computers to play games, then spend way too long figuring out why they keep jumping into pits. Right now I'm building AI, tools and games in Java, Python and JavaScript, one failed attempt at a time.</p>
-        <ul class="facts" aria-label="Things I work with">
-          <li>Java</li>
-          <li>Python</li>
-          <li>PyTorch</li>
-          <li>DeepLearning4J</li>
-          <li>Reinforcement learning</li>
-          <li>HTML / CSS / JS</li>
-        </ul>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="about-title">About</h2></div>
+        <div class="about__body">
+          <p class="about__bio" data-site="bio">I teach computers to play games, then spend way too long figuring out why they keep jumping into pits. Right now I'm building AI, tools and games in Java, Python and JavaScript, one failed attempt at a time.</p>
+          <ul class="facts" aria-label="Things I work with">
+            <li>Java</li>
+            <li>Python</li>
+            <li>PyTorch</li>
+            <li>DeepLearning4J</li>
+            <li>Reinforcement learning</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer" id="links" aria-labelledby="links-title">
     <div class="wrap footer__inner">
-      <h2 id="links-title" class="footer__title">Find me</h2>
-      <!-- Built from the LINKS list in js/data.js -->
-      <ul class="links" id="link-list">
-        <li><a href="https://github.com/suryasreenivasan">GitHub</a></li>
-      </ul>
-      <p class="footer__small">Hand-written HTML, CSS and a little JavaScript. No frameworks, no trackers.</p>
+      <p class="footer__name" data-site="name">Surya Sreenivasan</p>
+      <div>
+        <h2 id="links-title" class="label">Find me</h2>
+        <!-- Built from the LINKS list in js/data.js -->
+        <ul class="footer__links" id="link-list">
+          <li><a href="https://github.com/suryasreenivasan">GitHub</a></li>
+        </ul>
+      </div>
+      <p class="label footer__small">Hand-written HTML, CSS and a little JavaScript. No frameworks, no trackers.</p>
     </div>
   </footer>
 </body>

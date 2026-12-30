@@ -45,41 +45,6 @@
     });
   }
 
-  /* ---------- project cards ---------- */
-
-  // A drawn placeholder for cards without an image: a few bars of an
-  // imaginary "progress" chart, different for each project.
-  function placeholderArt(seed) {
-    var h = 0;
-    for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-    var bars = "";
-    for (var b = 0; b < 12; b++) {
-      h = (h * 1103515245 + 12345) >>> 0;
-      var height = 18 + (h % 60) + b * 3;
-      bars += '<rect x="' + (14 + b * 22) + '" y="' + (140 - height) + '" width="14" height="' + height + '" rx="2"/>';
-    }
-    var wrap = el("div", { class: "card__art", "aria-hidden": "true" });
-    wrap.innerHTML =
-      '<svg viewBox="0 0 290 160" preserveAspectRatio="xMidYMid slice">' +
-      '<g class="art__bars">' + bars + "</g>" +
-      '<path class="art__base" d="M8 140H282"/></svg>' +
-      '<span class="card__art-label">in progress</span>';
-    return wrap;
-  }
-
-  function linkOrDisabled(href, label, cls) {
-    if (href) {
-      return el("a", { class: cls, href: href, text: label });
-    }
-    // Not available yet: a real element that keyboard users skip, with a clear label.
-    return el("span", {
-      class: cls + " is-disabled",
-      "aria-disabled": "true",
-      title: label + ": coming soon",
-      text: label,
-    });
-  }
-
   /* ---------- trailers ---------- */
 
   // One shared player. Each trailer has its own address (#trailer-tetherlight),
@@ -156,163 +121,113 @@
     else if (player && player.dialog.open) player.dialog.close();
   }
 
-  function trailerButton(p, short) {
-    if (!p.trailer || !p.trailer.src) return null;
-    // Without <dialog> support the link simply opens the video itself.
-    var canDialog = typeof HTMLDialogElement === "function";
-    return el("a", {
-      class: "btn btn--trailer",
-      href: canDialog ? TRAILER_HASH + slug(p.title) : p.trailer.src,
-      "aria-label": "Watch trailer: " + p.title + (p.trailer.seconds ? ", " + p.trailer.seconds + " seconds" : ""),
-      text: short ? "Trailer" : "Watch trailer",
-    });
+  /* ---------- projects ---------- */
+
+  // The links under a project: open, one extra, trailer, source.
+  function projectLinks(p) {
+    var open = p.open || {}, source = p.source || {}, items = [];
+    if (open.href) items.push(el("a", { href: open.href, text: open.label || "Open", "aria-label": (open.label || "Open") + ": " + p.title }));
+    if (p.extra && p.extra.href) items.push(el("a", { href: p.extra.href, text: p.extra.label, "aria-label": p.extra.label + ": " + p.title }));
+    if (p.trailer && p.trailer.src) {
+      // Without <dialog> support the link simply opens the video itself.
+      var canDialog = typeof HTMLDialogElement === "function";
+      items.push(el("a", {
+        class: "links-row__trailer",
+        href: canDialog ? TRAILER_HASH + slug(p.title) : p.trailer.src,
+        "aria-label": "Trailer: " + p.title + (p.trailer.seconds ? ", " + p.trailer.seconds + " seconds" : ""),
+        text: "Trailer",
+      }));
+    }
+    if (source.href) items.push(el("a", { href: source.href, text: "Source", "aria-label": "Source code: " + p.title }));
+    if (p.status === "soon") items.push(el("span", { class: "soon", text: "Coming soon" }));
+    return el("p", { class: "links-row" }, items);
   }
 
-  // A short silent clip with a still picture behind it. It only plays by itself
-  // for people who haven't asked for less motion, and it can always be paused.
-  function clip(p) {
-    var video = el("video", {
-      src: p.image.video, poster: p.image.src, "aria-label": p.image.alt || p.title,
-      controls: "", loop: "", playsinline: "", preload: "none",
-      width: p.image.width || 800, height: p.image.height || 450,
-    });
-    video.muted = true;
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!calm.matches) {
-      var started = video.play();
-      if (started && started.catch) started.catch(function () {});
-    }
-    if (calm.addEventListener) calm.addEventListener("change", function () { if (calm.matches) video.pause(); });
-    return video;
-  }
-
-  function buildCard(p, lead) {
-    var soon = p.status === "soon";
-    var small = !p.featured;
-    var id = "p-" + slug(p.title);
-    var classes = "card" + (lead ? " card--lead" : "") + (small ? " card--small" : "") + (soon ? " card--soon" : "");
-
-    var media;
-    if (p.image && p.image.video) {
-      media = el("div", { class: "card__media" }, [clip(p)]);
-    } else if (p.image && p.image.src) {
-      media = el("div", { class: "card__media" }, [
-        el("img", {
-          src: p.image.src,
-          alt: p.image.alt || "",
-          loading: "lazy",
-          decoding: "async",
-          width: p.image.width || 800,
-          height: p.image.height || 450,
-        }),
-      ]);
-    } else {
-      media = el("div", { class: "card__media" }, [placeholderArt(p.title)]);
-    }
-
-    var head = el("div", { class: "card__head" }, [
-      el(small ? "h4" : "h3", { id: id, class: "card__title", text: p.title }),
-      soon ? el("span", { class: "badge", text: "coming soon" }) : null,
-    ]);
-
-    var stats = null;
-    if (p.stats && p.stats.length) {
-      stats = el(
-        "dl",
-        { class: "stats" },
-        p.stats.map(function (s) {
-          return el("div", { class: "stat" }, [
-            el("dt", { text: s.label }),
-            el("dd", { text: s.value }),
-          ]);
-        })
-      );
-    }
-
-    var tags = null;
-    if (p.tags && p.tags.length) {
-      tags = el(
-        "ul",
-        { class: "tags", "aria-label": "Built with" },
-        p.tags.map(function (t) {
-          return el("li", { text: t });
-        })
-      );
-    }
-
-    var open = p.open || {};
-    var source = p.source || {};
-    var actions = el("div", { class: "card__actions" }, [
-      linkOrDisabled(open.href, open.label || "Open", "btn btn--solid"),
-      p.extra && p.extra.href ? el("a", { class: "btn", href: p.extra.href, text: p.extra.label }) : null,
-      trailerButton(p, small),
-      linkOrDisabled(source.href, "Source", "btn"),
-    ]);
-
-    var more = p.body
-      ? el("details", { class: "more" }, [
-          el("summary", null, [
-            el("span", { class: "more__open", text: "Read more" }),
-            el("span", { class: "more__close", text: "Show less" }),
-            el("span", { class: "visually-hidden", text: " about " + p.title }),
-          ]),
-          el("p", { class: "card__text", text: p.body }),
-          tags,
-        ])
-      : tags;
-
-    var body = el("div", { class: "card__body" }, [
-      head,
-      el("p", { class: "card__hook", text: p.hook }),
+  function details(p) {
+    if (!p.body) return null;
+    var stats = p.stats && p.stats.length ? el("dl", { class: "stats" }, p.stats.map(function (s) {
+      return el("div", null, [el("dt", { text: s.label }), el("dd", { text: s.value })]);
+    })) : null;
+    var tags = p.tags && p.tags.length ? el("ul", { class: "tags", "aria-label": "Built with" }, p.tags.map(function (t) {
+      return el("li", { text: t });
+    })) : null;
+    return el("details", { class: "details" }, [
+      el("summary", null, [
+        el("span", { text: "Details" }),
+        el("span", { class: "visually-hidden", text: " about " + p.title }),
+      ]),
+      el("p", { text: p.body }),
       stats,
-      more,
-      actions,
+      tags,
     ]);
-
-    return el("article", { class: classes, "aria-labelledby": id }, [media, body]);
   }
 
-  var cards = document.getElementById("cards");
-  var moreCards = document.getElementById("more-cards");
-  if (cards && moreCards) {
-    var lead = true;
+  function heading(p, cls) {
+    var href = p.open && p.open.href;
+    return el("h3", { class: cls, id: "p-" + slug(p.title) }, [
+      href ? el("a", { href: href, text: p.title }) : el("span", { text: p.title }),
+    ]);
+  }
+
+  // A big picture with the name on it. The link in the heading covers the whole picture.
+  function buildTile(p) {
+    return el("article", { class: "tile" + (p.tile.size ? " tile--" + p.tile.size : ""), "aria-labelledby": "p-" + slug(p.title) }, [
+      el("div", { class: "tile__media" }, [
+        el("img", { src: p.tile.src, alt: p.tile.alt || "", loading: "lazy", decoding: "async" }),
+        heading(p, "tile__title"),
+      ]),
+      el("p", { class: "tile__hook", text: p.hook }),
+      projectLinks(p),
+      details(p),
+    ]);
+  }
+
+  // A line in the list: name on the left, the whole picture on the right.
+  function buildRow(p) {
+    var img = p.image && p.image.src ? el("img", {
+      src: p.image.src, alt: p.image.alt || "", loading: "lazy", decoding: "async",
+      width: p.image.width || 800, height: p.image.height || 450,
+    }) : null;
+    return el("article", { class: "row", "aria-labelledby": "p-" + slug(p.title) }, [
+      heading(p, "row__title"),
+      el("div", { class: "row__text" }, [el("p", { class: "row__hook", text: p.hook }), projectLinks(p), details(p)]),
+      el("div", { class: "row__media" }, [img]),
+    ]);
+  }
+
+  var wall = document.getElementById("wall");
+  var list = document.getElementById("list");
+  if (wall && list) {
     PROJECTS.forEach(function (p) {
-      if (p.featured) {
-        cards.appendChild(buildCard(p, lead));
-        lead = false;
-      } else {
-        moreCards.appendChild(buildCard(p, false));
-      }
+      if (p.tile) wall.appendChild(buildTile(p));
+      else list.appendChild(buildRow(p));
     });
-    document.getElementById("more-projects").hidden = !moreCards.children.length;
+    document.getElementById("more").hidden = !list.children.length;
   }
 
-  /* ---------- theme toggle ---------- */
+  /* ---------- opening clip ---------- */
 
-  var root = document.documentElement;
-  var toggle = document.querySelector(".theme-toggle");
-  var media = window.matchMedia("(prefers-color-scheme: dark)");
-
-  function currentTheme() {
-    return root.dataset.theme || (media.matches ? "dark" : "light");
-  }
-
-  function syncToggle() {
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    toggle.setAttribute("aria-label", "Switch to " + next + " theme");
-  }
-
-  if (toggle) {
-    syncToggle();
-    toggle.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem("theme", next);
-      } catch (e) {}
-      syncToggle();
+  // A silent clip. It starts by itself only for people who haven't asked for less
+  // motion; everyone gets a button to play or pause it.
+  var film = document.getElementById("film");
+  var filmButton = document.getElementById("film-button");
+  if (film && filmButton) {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var play = function () {
+      var started = film.play();
+      if (started && started.catch) started.catch(function () {});
+    };
+    var syncFilm = function () { filmButton.textContent = film.paused ? "Play" : "Pause"; };
+    film.muted = true;
+    film.addEventListener("play", syncFilm);
+    film.addEventListener("pause", syncFilm);
+    filmButton.addEventListener("click", function () {
+      if (film.paused) play();
+      else film.pause();
     });
-    if (media.addEventListener) media.addEventListener("change", syncToggle);
+    filmButton.hidden = false;
+    if (!calm.matches) play();
+    if (calm.addEventListener) calm.addEventListener("change", function () { if (calm.matches) film.pause(); });
   }
 
   if (typeof HTMLDialogElement === "function") {

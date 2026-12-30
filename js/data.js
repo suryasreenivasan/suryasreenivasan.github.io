@@ -3,22 +3,23 @@
  *
  * SITE     - your name, one-line intro and bio (fills the page header and About)
  * LINKS    - the links in the footer
- * PROJECTS - one object per project card, in the order they appear
+ * PROJECTS - one object per project, in the order they appear
  *
  * Project fields:
- *   title    card heading
+ *   title    heading
  *   hook     one-line summary under the title
- *   body     a short paragraph (plain text), shown behind "Read more"
+ *   body     a short paragraph (plain text), shown behind "Details"
  *   status   "live" or "soon" (soon = greyed links + a "coming soon" badge)
- *   featured true for a big card at the top (the first one is widest); the rest are small cards
- *   image    { src, alt } or omit for a drawn placeholder; add video: "x.mp4" to loop a
- *            silent clip over it (it stays a picture for people who prefer less motion)
- *   stats    optional list of { value, label } shown as small chips
+ *   tile     { src, alt, size } puts the project in the big picture wall at the top; size is
+ *            "full" (whole width), "wide" (two thirds), "tall" (the third beside a wide one) or left out (a square). Use a picture
+ *            that still looks right with its edges cropped. Projects without a tile are listed below.
+ *   image    { src, alt } the picture beside a listed project, always shown whole
+ *   stats    optional list of { value, label } shown under "Details"
  *   tags     optional list of short words
  *   open     { href, label } the main "try it" link   (label defaults to "Open")
  *   source   { href }        the code link            (label is "Source")
- *   extra    optional { href, label } one more button
- *   trailer  optional { src, poster, seconds } adds a "Watch trailer" button;
+ *   extra    optional { href, label } one more link
+ *   trailer  optional { src, poster, seconds } adds a "Trailer" link;
  *            link straight to it with #trailer-<title-in-lowercase-with-dashes>
  *   diorama  optional name of this project's object in the 3D workshop (diorama/)
  *
@@ -39,18 +40,60 @@ window.LINKS = [
 
 window.PROJECTS = [
   {
+    title: "Holdfast",
+    hook: "Send a hurricane, an earthquake or a tsunami at a house, the Golden Gate Bridge or the Burj Khalifa.",
+    body:
+      "Turn it up and things break: the house collapses piece by piece, the bridge loses its road and the tower sheds its glass. Restore puts it all back. The earthquake is a real recording from 1940, and there are ten short films rendered in Blender. It also explains 29 design features in plain words, with sources. The damage is an example, not a prediction.",
+    status: "live",
+    tile: { src: "assets/tiles/holdfast.jpg", alt: "A giant wave about to swallow the road of the Golden Gate Bridge.", size: "full" },
+    tags: ["three.js", "Engineering", "Education"],
+    open: { href: "https://suryasreenivasan.github.io/holdfast/", label: "Open" },
+    source: { href: "https://github.com/suryasreenivasan/holdfast" },
+  },
+  {
+    title: "Take Apart",
+    hook: "Ten machines in 3D. Pull them to pieces, click any part, and hear what it does.",
+    body:
+      "From an automatic watch to a drone, each machine comes apart with a slider. Pick a part and it moves the way it does in real life while a narrator explains it, with the words highlighted as they are spoken. The watch runs as one simulation, from the winding rotor to the hands.",
+    status: "live",
+    tile: { src: "assets/tiles/take-apart.jpg", alt: "A steel watch with a dark blue face, standing on a dark studio floor." },
+    tags: ["three.js", "WebGL", "Simulation"],
+    open: { href: "https://suryasreenivasan.github.io/take-apart/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/take-apart/docs/trailer.mp4", poster: "trailers/take-apart.jpg", seconds: 22 },
+    source: { href: "https://github.com/suryasreenivasan/take-apart" },
+  },
+  {
+    title: "Emberwell",
+    hook: "A spinning black hole you can fly around.",
+    body:
+      "Every ray of light follows Einstein's equations, and so do up to 5.2 million glowing particles. The shadow, the ring of light and the bent stars all come out of the maths. A ten-stop tour explains the science, and you can change the spin, switch effects off, or launch your own light.",
+    status: "live",
+    tile: { src: "assets/tiles/emberwell.jpg", alt: "A black hole: a bright disk of gas, with its far side bent up over a dark shadow." },
+    tags: ["WebGL", "Physics simulation", "Relativity"],
+    open: { href: "https://suryasreenivasan.github.io/emberwell/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/emberwell/docs/trailer.mp4", poster: "trailers/emberwell.jpg", seconds: 22 },
+    source: { href: "https://github.com/suryasreenivasan/emberwell" },
+  },
+  {
+    title: "Pangram Derby",
+    hook: "26 letters taught themselves to walk. Now they race.",
+    body:
+      "Every letter from A to Z is a physical creature with hinges and muscles, in a physics engine written from scratch. Each one practiced crossing a room by trial and error, and 23 of the 26 learned to do it. Watch 24 tries of a letter flop and improve, see all 26 learn side by side, then race them.",
+    status: "live",
+    tile: { src: "assets/tiles/pangram-derby.jpg", alt: "Chunky 3D letters with eyes tumbling across a patterned carpet, with the M in the lead." },
+    tags: ["Physics simulation", "Machine learning", "three.js"],
+    open: { href: "https://suryasreenivasan.github.io/pangram-derby/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/pangram-derby/docs/trailer.mp4", poster: "trailers/pangram-derby.jpg", seconds: 23 },
+    source: { href: "https://github.com/suryasreenivasan/pangram-derby" },
+  },
+  {
     title: "Mario AI",
     diorama: "arcade",
     hook: "A neural network that taught itself to beat Super Mario Bros. 1-1 from raw pixels.",
     body:
       "It sees only the screen, and is rewarded only for moving right and reaching the flag. My Java version (Double DQN) trained for about 10 days and got within 430 pixels of the flag. A second trainer in PyTorch (PPO), playing several games at once, then cleared the level with no randomness after about 9 hours on a laptop.",
     status: "live",
-    featured: true,
-    image: {
-      src: "assets/mario-preview.jpg",
-      video: "assets/mario-preview.mp4",
-      alt: "The AI playing level 1-1: Mario runs and jumps over pipes and Goombas while a side panel shows the network's 84 by 84 grayscale view and how it rates each of its 7 moves.",
-    },
+    tile: { src: "assets/tiles/mario-ai.jpg", alt: "Mario reaching the flagpole of level 1-1, beside the words: Cleared 1-1. No randomness. 9 hours on a laptop.", size: "wide" },
     stats: [
       { value: "612,022", label: "step of its first flag" },
       { value: "Cleared", label: "1-1 with no randomness (PPO)" },
@@ -66,57 +109,40 @@ window.PROJECTS = [
     extra: { href: "https://colab.research.google.com/github/suryasreenivasan/mario-dqn/blob/main/colab/mario_dqn_colab.ipynb", label: "Open in Colab" },
   },
   {
-    title: "Take Apart",
-    hook: "Ten machines in 3D. Pull them to pieces, click any part, and hear what it does.",
+    title: "Strafe Lab",
+    hook: "Plan a robot's autonomous routine, simulate it, and export the Java.",
     body:
-      "From an automatic watch to a drone, each machine comes apart with a slider. Pick a part and it moves the way it does in real life while a narrator explains it, with the words highlighted as they are spoken. The watch runs as one simulation, from the winding rotor to the hands.",
+      "Draw a routine for an FTC robot on the BIOBUZZ field, for either alliance, watch a simulated mecanum drivetrain try to follow it within 30 seconds, then export code for Pedro Pathing 3. The export compiles against the real library, and its paths match to within 0.05 degrees. Not yet tested on a real robot.",
     status: "live",
-    featured: true,
-    image: {
-      src: "assets/take-apart.jpg",
-      alt: "The Take Apart gallery of 3D machines on a dark studio background.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["three.js", "WebGL", "Simulation"],
-    open: { href: "https://suryasreenivasan.github.io/take-apart/", label: "Open" },
-    trailer: { src: "https://suryasreenivasan.github.io/take-apart/docs/trailer.mp4", poster: "trailers/take-apart.jpg", seconds: 22 },
-    source: { href: "https://github.com/suryasreenivasan/take-apart" },
+    tile: { src: "assets/tiles/strafe-lab.jpg", alt: "A robot's planned path curving across the BIOBUZZ field.", size: "tall" },
+    tags: ["Robotics", "Simulation", "JavaScript"],
+    open: { href: "https://suryasreenivasan.github.io/strafe-lab/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/strafe-lab/docs/trailer.mp4", poster: "trailers/strafe-lab.jpg", seconds: 22 },
+    source: { href: "https://github.com/suryasreenivasan/strafe-lab" },
   },
   {
-    title: "Holdfast",
-    hook: "Send a hurricane, an earthquake or a tsunami at a house, the Golden Gate Bridge or the Burj Khalifa.",
+    title: "Redwood to Atom",
+    hook: "One continuous zoom from a redwood forest to a single atom.",
     body:
-      "Turn it up and things break: the house collapses piece by piece, the bridge loses its road and the tower sheds its glass. Restore puts it all back. The earthquake is a real recording from 1940, and there are five short films rendered in Blender. It also explains 29 design features in plain words, with sources. The damage is an example, not a prediction.",
+      "Scroll from a misty forest into one tree, one needle, one cell and one chlorophyll molecule, down to the magnesium atom at its center, with no cuts. The scale bar always shows how far in you are. Everything is drawn in code and was compared with real photos and published sizes.",
     status: "live",
-    featured: true,
-    image: {
-      src: "assets/holdfast.jpg",
-      alt: "A blue house collapsing in an earthquake, walls and roof falling into a cloud of dust.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["three.js", "Engineering", "Education"],
-    open: { href: "https://suryasreenivasan.github.io/holdfast/", label: "Open" },
-    source: { href: "https://github.com/suryasreenivasan/holdfast" },
+    tile: { src: "assets/tiles/redwood-to-atom.jpg", alt: "Tall redwoods fading into green mist.", size: "tall" },
+    tags: ["WebGL", "three.js", "Biology"],
+    open: { href: "https://suryasreenivasan.github.io/redwood-to-atom/", label: "Open" },
+    trailer: { src: "https://suryasreenivasan.github.io/redwood-to-atom/docs/trailer.mp4", poster: "trailers/redwood-to-atom.jpg", seconds: 22 },
+    source: { href: "https://github.com/suryasreenivasan/redwood-to-atom" },
   },
   {
-    title: "Pangram Derby",
-    hook: "26 letters taught themselves to walk. Now they race.",
+    title: "Lanternslide",
+    hook: "A drifting game where your flame only burns while you slide.",
     body:
-      "Every letter from A to Z is a physical creature with hinges and muscles, in a physics engine written from scratch. Each one practiced crossing a room by trial and error, and 23 of the 26 learned to do it. Watch 24 tries of a letter flop and improve, see all 26 learn side by side, then race them.",
+      "Drift down a mountain road at night and light the lanterns as you slide past. Hit a wall hard or spin, and the flame blows out, along with everything you haven't kept. It has ten roads, medals and a ghost of your best run, with car physics, graphics and sound all made in code.",
     status: "live",
-    featured: true,
-    image: {
-      src: "assets/pangram-derby.jpg",
-      alt: "Chunky 3D letters with eyes tumbling across a patterned carpet, with the K in the lead.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["Physics simulation", "Machine learning", "three.js"],
-    open: { href: "https://suryasreenivasan.github.io/pangram-derby/", label: "Open" },
-    trailer: { src: "https://suryasreenivasan.github.io/pangram-derby/docs/trailer.mp4", poster: "trailers/pangram-derby.jpg", seconds: 23 },
-    source: { href: "https://github.com/suryasreenivasan/pangram-derby" },
+    tile: { src: "assets/tiles/lanternslide.jpg", alt: "A car with a flame on its roof slides around a mountain bend at night.", size: "wide" },
+    tags: ["3D game", "Car physics", "three.js"],
+    open: { href: "https://suryasreenivasan.github.io/lanternslide/", label: "Play" },
+    trailer: { src: "https://suryasreenivasan.github.io/lanternslide/docs/trailer.mp4", poster: "trailers/lanternslide.jpg", seconds: 22 },
+    source: { href: "https://github.com/suryasreenivasan/lanternslide" },
   },
   {
     title: "Backstitch",
@@ -124,7 +150,6 @@ window.PROJECTS = [
     body:
       "A small language with its own lexer, parser, bytecode compiler and stack-based virtual machine, written from scratch. The in-browser debugger steps forward and backward through every instruction, un-drawing pictures as it goes. Checked against Python on 4,000 random expressions.",
     status: "live",
-    featured: true,
     image: {
       src: "assets/backstitch.jpg",
       alt: "Backstitch debugger paused halfway through drawing a fractal tree, showing bytecode, stack and call frames.",
@@ -137,30 +162,11 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/backstitch" },
   },
   {
-    title: "Strafe Lab",
-    hook: "Plan a robot's autonomous routine, simulate it, and export the Java.",
-    body:
-      "Draw a routine for an FTC robot on the BIOBUZZ field, for either alliance, watch a simulated mecanum drivetrain try to follow it within 30 seconds, then export code for Pedro Pathing 3. The export compiles against the real library, and its paths match to within 0.05 degrees. Not yet tested on a real robot.",
-    status: "live",
-    featured: true,
-    image: {
-      src: "assets/strafe-lab.jpg",
-      alt: "Strafe Lab: a planned path and the simulated robot's track on the BIOBUZZ field, with a step list.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["Robotics", "Simulation", "JavaScript"],
-    open: { href: "https://suryasreenivasan.github.io/strafe-lab/", label: "Open" },
-    trailer: { src: "https://suryasreenivasan.github.io/strafe-lab/docs/trailer.mp4", poster: "trailers/strafe-lab.jpg", seconds: 22 },
-    source: { href: "https://github.com/suryasreenivasan/strafe-lab" },
-  },
-  {
     title: "Carry the One",
     hook: "Build a working calculator out of switches, one wire at a time.",
     body:
       "Start with two switches and a lamp, and eight steps later you have a machine that adds any two numbers up to 15, made only from parts you wired yourself. Each step asks for a guess, then shows why. To finish, find the broken carry in a closed calculator using nothing but sums.",
     status: "live",
-    featured: true,
     image: {
       src: "assets/carry-the-one.jpg",
       alt: "Four adder boxes joined by glowing orange wires, with lamps lit to show that 7 plus 6 is 13.",
@@ -177,7 +183,6 @@ window.PROJECTS = [
     body:
       "Every earthquake sends out a fast wave and a slow one, and the wait between them tells you how far away it was. Read the lines from three towns and only one place fits. Then a new earthquake strikes, and you find it without help. The map is invented, but the method is the real one.",
     status: "live",
-    featured: true,
     image: {
       src: "assets/second-arrival.jpg",
       alt: "A map where three circles cross at one place, above seismograph lines marked P and S.",
@@ -187,24 +192,6 @@ window.PROJECTS = [
     tags: ["Education", "Earth science", "JavaScript"],
     open: { href: "https://suryasreenivasan.github.io/second-arrival/", label: "Find the earthquake" },
     source: { href: "https://github.com/suryasreenivasan/second-arrival" },
-  },
-  {
-    title: "Emberwell",
-    hook: "A spinning black hole you can fly around.",
-    body:
-      "Every ray of light follows Einstein's equations, and so do up to 5.2 million glowing particles. The shadow, the ring of light and the bent stars all come out of the maths. A ten-stop tour explains the science, and you can change the spin, switch effects off, or launch your own light.",
-    status: "live",
-    featured: true,
-    image: {
-      src: "assets/emberwell.jpg",
-      alt: "A spinning black hole: a bright disk of gas, with its far side bent up over a dark shadow.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["WebGL", "Physics simulation", "Relativity"],
-    open: { href: "https://suryasreenivasan.github.io/emberwell/", label: "Open" },
-    trailer: { src: "https://suryasreenivasan.github.io/emberwell/docs/trailer.mp4", poster: "trailers/emberwell.jpg", seconds: 22 },
-    source: { href: "https://github.com/suryasreenivasan/emberwell" },
   },
   {
     title: "Rainwright",
@@ -269,40 +256,6 @@ window.PROJECTS = [
     tags: ["Game", "Machine learning", "WebGL"],
     open: { href: "https://suryasreenivasan.github.io/keepsake/", label: "Play" },
     source: { href: "https://github.com/suryasreenivasan/keepsake" },
-  },
-  {
-    title: "Redwood to Atom",
-    hook: "One continuous zoom from a redwood forest to a single atom.",
-    body:
-      "Scroll from a misty forest into one tree, one needle, one cell and one chlorophyll molecule, down to the magnesium atom at its center, with no cuts. The scale bar always shows how far in you are. Everything is drawn in code and was compared with real photos and published sizes.",
-    status: "live",
-    image: {
-      src: "assets/redwood-to-atom.jpg",
-      alt: "Four stops on the zoom: a misty redwood forest, needles with water drops, a leaf cell full of chloroplasts, and one chloroplast up close.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["WebGL", "three.js", "Biology"],
-    open: { href: "https://suryasreenivasan.github.io/redwood-to-atom/", label: "Open" },
-    trailer: { src: "https://suryasreenivasan.github.io/redwood-to-atom/docs/trailer.mp4", poster: "trailers/redwood-to-atom.jpg", seconds: 22 },
-    source: { href: "https://github.com/suryasreenivasan/redwood-to-atom" },
-  },
-  {
-    title: "Lanternslide",
-    hook: "A drifting game where your flame only burns while you slide.",
-    body:
-      "Drift down a mountain road at night and light the lanterns as you slide past. Hit a wall hard or spin, and the flame blows out, along with everything you haven't kept. It has five roads, medals and a ghost of your best run, with car physics, graphics and sound all made in code.",
-    status: "live",
-    image: {
-      src: "assets/lanternslide.jpg",
-      alt: "A car with a tall flame on its roof slides around a mountain bend at night, past glowing round lanterns.",
-      width: 800,
-      height: 450,
-    },
-    tags: ["3D game", "Car physics", "three.js"],
-    open: { href: "https://suryasreenivasan.github.io/lanternslide/", label: "Play" },
-    trailer: { src: "https://suryasreenivasan.github.io/lanternslide/docs/trailer.mp4", poster: "trailers/lanternslide.jpg", seconds: 22 },
-    source: { href: "https://github.com/suryasreenivasan/lanternslide" },
   },
   {
     title: "Tetherlight",

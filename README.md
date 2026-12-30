@@ -8,11 +8,11 @@ no external fonts.
 
 ## Features
 
-- Project cards built from one data list, so adding a project is one edit
-- Featured card with stats for the main project ([Mario AI](https://github.com/suryasreenivasan/mario-dqn))
-- "Coming soon" cards with greyed-out links for projects still being built
+- A black, picture-first layout: a wall of big pictures at the top, then a list of every other project
+- Everything is built from one data list, so adding a project is one edit
+- An opening clip that plays by itself only for people who haven't asked for less motion, with a play/pause button
+- Trailers open in a player on the page, and each has its own link (`#trailer-take-apart`)
 - [The workshop](https://suryasreenivasan.github.io/diorama/): a small interactive 3D room where every object is a project
-- Light and dark themes: follows your system setting, with a toggle that remembers your choice
 - Responsive from phone to wide screen
 - Accessible: skip link, visible keyboard focus, alt text, labelled sections, reduced-motion support
 
@@ -24,16 +24,17 @@ Almost everything lives in [`js/data.js`](js/data.js):
 |---|---|
 | Name, one-line intro, bio | `SITE` |
 | Footer links (GitHub, LinkedIn, ...) | `LINKS` |
-| Project cards | `PROJECTS`: one object per card, in display order |
+| Projects | `PROJECTS`: one object per project, in display order |
 
 A project with `diorama: "tank"` (or another object's name) also appears in the 3D workshop, with the
 same title, one-liner and links. `WORKSHOP` holds the text for the robot, which has no project of its own.
 
-`featured: true` puts a project in the big cards at the top; everything else becomes a small
-card under "More projects". The long `body` text sits behind "Read more".
+A `tile` puts a project in the picture wall. Its `size` is `"full"` (whole width), `"wide"` (two thirds),
+`"tall"` (the third beside a wide one) or left out (a square, three to a line). Use a picture that still looks
+right with its edges cropped. Projects without a tile go in the list under "More projects", with their `image`
+shown whole. The long `body` text sits behind "Details".
 
-To turn a "coming soon" card into a real one: change `status: "soon"` to `"live"`, fill in
-`open.href` and `source.href`, and optionally add an `image` (put the file in `assets/`).
+For a project that isn't ready, set `status: "soon"` and leave out `open.href`.
 
 `index.html` also contains the same name, intro and bio as fallback text for visitors
 without JavaScript, plus the page `<title>` and description. Update those too if you change them.
@@ -79,9 +80,9 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as they are.
 ```
 index.html        page layout and fallback text
 404.html          shown for addresses that do not exist
-css/style.css     all styles, light and dark themes
+css/style.css     all styles
 js/data.js        site text, links and project list (edit this)
-js/main.js        builds the cards and links, theme toggle
+js/main.js        builds the projects and links, trailers, opening clip
 diorama/          the 3D workshop, loaded only on its own page
   js/kit.js       modelling helpers: rounded shapes, wood grain, glow
   js/room.js      the room, the window and the lights
@@ -89,7 +90,8 @@ diorama/          the 3D workshop, loaded only on its own page
   js/stage.js     camera, depth of field, automatic quality
   js/main.js      mouse, touch, keyboard, cards, driving
   vendor/three/   three.js 0.188.0, unmodified, MIT
-assets/           images and favicon
+assets/           images, opening clip and favicon
+  tiles/          pictures for the picture wall
 docs/             README screenshot
 ```
 
@@ -104,6 +106,6 @@ or use `Tab` and `Enter`. Without WebGL you get a picture and a plain list of li
 
 ## License
 
-[MIT](LICENSE). The Mario AI preview GIF and chart come from my
+[MIT](LICENSE). The Mario AI picture comes from my
 [mario-dqn](https://github.com/suryasreenivasan/mario-dqn) project. Super Mario Bros. is a
 trademark of Nintendo; this site is not affiliated with Nintendo.

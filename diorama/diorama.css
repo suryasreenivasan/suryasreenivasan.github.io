@@ -1,11 +1,11 @@
 /* The workshop page. Colours come from ../css/style.css; day and night switch its theme. */
 
 body { transition: background-color 0.8s; }
-.nav a[aria-current] { color: var(--ink); background: var(--accent-soft); }
+.nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
 
 .stage {
   position: relative;
-  height: calc(100svh - 3.75rem - 1px);
+  height: calc(100svh - var(--bar));
   min-height: 460px;
   overflow: hidden;
   background: #15131d;
@@ -20,7 +20,7 @@ body { transition: background-color 0.8s; }
 
 .stage__intro {
   position: absolute;
-  left: max(1.25rem, calc((100% - 1120px) / 2));
+  left: var(--edge);
   top: 1.5rem;
   max-width: 16rem;
   pointer-events: none;
@@ -49,7 +49,7 @@ body { transition: background-color 0.8s; }
   left: 0;
   top: 0;
   padding: 0.25rem 0.7rem;
-  border-radius: 8px;
+  border-radius: 2px;
   background: #fff8e8;
   color: #2b1d10;
   font-weight: 650;
@@ -68,7 +68,7 @@ body { transition: background-color 0.8s; }
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 2px;
   min-height: 2.6rem;
   min-width: 2.6rem;
   cursor: pointer;
@@ -78,7 +78,7 @@ body { transition: background-color 0.8s; }
 
 .tools {
   position: absolute;
-  right: max(1.25rem, calc((100% - 1120px) / 2));
+  right: var(--edge);
   top: 1.5rem;
   display: flex;
   gap: 0.4rem;
@@ -103,7 +103,7 @@ body { transition: background-color 0.8s; }
 
 .note {
   position: absolute;
-  left: max(1.25rem, calc((100% - 1120px) / 2));
+  left: var(--edge);
   bottom: 5.2rem;
   width: min(21rem, 100% - 2.5rem);
   padding: 1.15rem 1.25rem 1.2rem;
@@ -127,7 +127,7 @@ body { transition: background-color 0.8s; }
 
 .pad {
   position: absolute;
-  right: max(1.25rem, calc((100% - 1120px) / 2));
+  right: var(--edge);
   bottom: 5.2rem;
   display: grid;
   grid-template-columns: repeat(3, 3.3rem);
