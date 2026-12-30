@@ -2,7 +2,7 @@
 
 My personal portfolio site: a single page with my projects, a short about section and links.
 Plain HTML, CSS and a little vanilla JavaScript. No framework, no build step, no trackers,
-no external fonts.
+no fonts from other sites.
 
 ![Screenshot of the site](docs/screenshot.png)
 
@@ -11,6 +11,7 @@ no external fonts.
 - A black, picture-first layout: a wall of big pictures at the top, then a list of every other project
 - Everything is built from one data list, so adding a project is one edit
 - An opening clip that plays by itself only for people who haven't asked for less motion, with a play/pause button
+- A 3D scene behind the lower half: all 31,700 attempts my Mario AI made on my laptop, one block each. Scroll to fly through it, drag to turn, point at a stack to read it
 - Trailers open in a player on the page, and each has its own link (`#trailer-take-apart`)
 - [The workshop](https://suryasreenivasan.github.io/diorama/): a small interactive 3D room where every object is a project
 - Responsive from phone to wide screen
@@ -82,7 +83,9 @@ index.html        page layout and fallback text
 404.html          shown for addresses that do not exist
 css/style.css     all styles
 js/data.js        site text, links and project list (edit this)
+js/attempts.js    the 3D scene behind the lower half, plain WebGL
 js/main.js        builds the projects and links, trailers, opening clip
+scripts/          makes assets/attempts.bin from the training logs
 diorama/          the 3D workshop, loaded only on its own page
   js/kit.js       modelling helpers: rounded shapes, wood grain, glow
   js/room.js      the room, the window and the lights
@@ -104,8 +107,19 @@ what their project does, in miniature: the maze runs Q-learning, the arcade runn
 and the wheels of the robot turn the way real mecanum wheels would. Drag to look around, scroll or pinch to zoom,
 or use `Tab` and `Enter`. Without WebGL you get a picture and a plain list of links.
 
+## The 3D scene
+
+`assets/attempts.bin` (29 KB) comes from the Mario AI's training logs. Left to right is how far Mario got, front to
+back is time, and a row is 200 attempts. Attempts made on Google Colab and by the second trainer are not in it.
+It is drawn only while something changes, a slow computer gets a smaller picture, and without WebGL there is a still
+one. For people who ask for less motion nothing moves by itself.
+
+```powershell
+python scripts/attempts.py path\to\mario-dqn\logs
+```
+
 ## License
 
-[MIT](LICENSE). The Mario AI picture comes from my
+[MIT](LICENSE). The Geist and JetBrains Mono fonts are under the [SIL Open Font License](assets/fonts/OFL.txt). The Mario AI picture comes from my
 [mario-dqn](https://github.com/suryasreenivasan/mario-dqn) project. Super Mario Bros. is a
 trademark of Nintendo; this site is not affiliated with Nintendo.

@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/attempts.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -69,46 +70,94 @@
       </article>
     </section>
 
-    <section class="more" id="more" aria-labelledby="more-title" hidden>
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="more-title">More projects</h2>
-          <p>Most run right in your browser. Focus Garden needs installing. All the code is open.</p>
-        </div>
-        <!-- The projects without a tile go here -->
-        <div id="list"></div>
+    <!-- Everything below here shares one 3D scene, drawn by js/attempts.js -->
+    <div class="below" data-scene>
+      <div class="scene">
+        <img class="scene__still" src="assets/attempts.jpg" alt="" width="1425" height="836" loading="lazy" decoding="async">
+        <canvas role="img" aria-label="A 3D landscape of 31,700 blocks, one for each attempt at level 1-1, stacked at the furthest point Mario reached. The stacks creep towards an orange line, the flag."></canvas>
+        <span class="pin" data-pin="0,0,-5" data-when="all stuck" hidden>Start</span>
+        <span class="pin" data-pin="1000,0,-5" data-when="all stuck" hidden>1,000</span>
+        <span class="pin" data-pin="2000,0,-5" data-when="all" hidden>2,000</span>
+        <span class="pin pin--hot" data-pin="3185,0,-5" data-when="all practice" hidden>Flag</span>
+        <span class="pin pin--hot" data-pin="3185,0,162" data-when="flag" hidden>Flag</span>
+        <span class="tag" data-tag hidden><b></b><span></span></span>
       </div>
-    </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="about-title">About</h2></div>
-        <div class="about__body">
-          <p class="about__bio" data-site="bio">I teach computers to play games, then spend way too long figuring out why they keep jumping into pits. Right now I'm building AI, tools and games in Java, Python and JavaScript, one failed attempt at a time.</p>
-          <ul class="facts" aria-label="Things I work with">
-            <li>Java</li>
-            <li>Python</li>
-            <li>PyTorch</li>
-            <li>DeepLearning4J</li>
-            <li>Reinforcement learning</li>
-            <li>HTML / CSS / JS</li>
-          </ul>
+      <section class="tries" aria-labelledby="tries-title">
+        <div class="part part--first wrap" data-view="all">
+          <div class="part__text">
+            <h2 id="tries-title">31,700 tries at one level</h2>
+            <p class="lead">This is every attempt my Mario AI made at level 1-1 on my laptop. One block is one attempt, stacked at the furthest point Mario reached. The oldest are at the front.</p>
+            <div class="controls" id="scene-controls" data-solid hidden>
+              <div class="dial"><label for="dial-attempts">Attempts</label><span id="said-attempts">31,700</span><input id="dial-attempts" type="range" min="1" max="159" step="1" value="159"></div>
+              <div class="dial"><label for="dial-turn">Turn</label><span id="said-turn">0°</span><input id="dial-turn" type="range" min="-60" max="60" step="1" value="0"></div>
+              <button class="btn btn--hot" id="scene-button" type="button">Replay the attempts</button>
+              <p class="quiet">Point at a stack to read it, or drag to turn.</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+        <div class="part wrap" data-view="stuck">
+          <div class="part__text">
+            <h3>It kept getting stuck in the same place</h3>
+            <p>6,174 attempts got no further than the same 96 pixels, less than a quarter of the way in.</p>
+          </div>
+        </div>
+        <div class="part wrap" data-view="practice">
+          <div class="part__text">
+            <h3>So I let it practice from further in</h3>
+            <p>From attempt 4,187 on, some tries began partway through the level instead of at the start. The first flag came 82 tries later.</p>
+          </div>
+        </div>
+        <div class="part wrap" data-view="flag">
+          <div class="part__text">
+            <h3>1,929 tries reached the flag</h3>
+            <p>Only 29 of those began at the start of the level. A second trainer, which isn’t in this picture, later finished the whole level with no randomness at all.</p>
+            <p><a data-solid href="https://github.com/suryasreenivasan/mario-dqn">How both trainers work</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="more" aria-labelledby="more-title" data-solid hidden>
+        <div class="wrap">
+          <div class="more__head">
+            <h2 id="more-title">More projects</h2>
+            <p class="lead">Most run right in your browser. Focus Garden needs installing. All the code is open.</p>
+          </div>
+          <!-- The projects without a tile go here -->
+          <div id="list"></div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="part wrap" data-view="end">
+          <div class="part__text">
+            <h2 id="about-title">About</h2>
+            <p class="lead" data-site="bio">I teach computers to play games, then spend way too long figuring out why they keep jumping into pits. Right now I'm building AI, tools and games in Java, Python and JavaScript, one failed attempt at a time.</p>
+            <ul class="facts" aria-label="Things I work with">
+              <li>Java</li>
+              <li>Python</li>
+              <li>PyTorch</li>
+              <li>DeepLearning4J</li>
+              <li>Reinforcement learning</li>
+              <li>HTML / CSS / JS</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer" id="links" aria-labelledby="links-title">
     <div class="wrap footer__inner">
       <p class="footer__name" data-site="name">Surya Sreenivasan</p>
       <div>
-        <h2 id="links-title" class="label">Find me</h2>
+        <h2 id="links-title">Find me</h2>
         <!-- Built from the LINKS list in js/data.js -->
         <ul class="footer__links" id="link-list">
           <li><a href="https://github.com/suryasreenivasan">GitHub</a></li>
         </ul>
       </div>
-      <p class="label footer__small">Hand-written HTML, CSS and a little JavaScript. No frameworks, no trackers.</p>
+      <p class="footer__small">Hand-written HTML, CSS and a little JavaScript. No frameworks, no trackers.</p>
     </div>
   </footer>
 </body>
