@@ -50,27 +50,16 @@ function skyTexture(day) {
   });
 }
 
-/* Posters: the home page's learning curve, and a plan of the robot. */
+/* Posters: every Mario AI attempt, like the scene on the home page, and a plan of the robot. */
 const posters = canvasTexture(1024, 512, (g) => {
-  g.fillStyle = "#f3ead6";
+  g.fillStyle = "#0d1118";
   g.fillRect(0, 0, 512, 512);
   g.fillStyle = "#24456b";
   g.fillRect(512, 0, 512, 512);
   g.lineJoin = g.lineCap = "round";
-  g.strokeStyle = "#8d8672";
-  g.lineWidth = 5;
-  g.beginPath(); g.moveTo(70, 80); g.lineTo(70, 420); g.lineTo(450, 420); g.stroke();
-  g.strokeStyle = "#c2532b";
-  g.lineWidth = 12;
-  g.beginPath();
-  [[80, 405], [115, 392], [140, 400], [170, 360], [200, 375], [230, 320], [262, 340], [295, 250], [325, 280], [355, 195], [385, 215], [420, 120]].forEach((p) => g.lineTo(...p));
-  g.stroke();
-  g.fillStyle = "#1d6b57";
-  g.fillRect(417, 55, 7, 65);
-  g.beginPath(); g.moveTo(424, 55); g.lineTo(470, 72); g.lineTo(424, 90); g.fill();
-  g.fillStyle = "#5c5848";
-  g.font = "600 34px ui-monospace, Consolas, monospace";
-  g.fillText("keep trying", 145, 478);
+  g.fillStyle = "#f1f5f9";
+  g.font = "500 44px Geist, Arial, sans-serif";
+  g.fillText("31,700 tries", 40, 474);
   g.strokeStyle = "rgba(255,255,255,.13)";
   g.lineWidth = 2;
   for (let i = 0; i <= 16; i++) {
@@ -89,7 +78,21 @@ const posters = canvasTexture(1024, 512, (g) => {
   g.fillText("mecanum, mk. 4", 650, 430);
 });
 
+/* Left to right is how far Mario got, bottom to top is time. Four numbers per stack; see scripts/attempts.py. */
+async function drawAttempts() {
+  try {
+    const d = new Uint8Array(await (await fetch("../assets/attempts.bin")).arrayBuffer()), g = posters.image.getContext("2d");
+    for (let i = 0; i < d.length; i += 4) {
+      const tint = d[i + 3] === 2 ? "255,122,69" : d[i + 3] ? "104,146,216" : "214,224,238";
+      g.fillStyle = `rgba(${tint},${Math.min(1, 0.3 + d[i + 2] / 14)})`;
+      g.fillRect(40 + d[i] * 3.25, 410 - d[i + 1] * 2.35, 3.25, 2.35);
+    }
+    posters.needsUpdate = true;
+  } catch (_) {} // without the file the poster keeps only its title
+}
+
 export function buildRoom(scene) {
+  drawAttempts();
   const room = new THREE.Group();
   scene.add(room);
   const b = new Bag(), r = rng(3);

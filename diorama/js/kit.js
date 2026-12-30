@@ -30,7 +30,7 @@ export function canvasTexture(w, h, draw, opts = {}) {
   const t = new THREE.CanvasTexture(c);
   if (opts.repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   if (!opts.data) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.anisotropy = 8;
   return t;
 }
 

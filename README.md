@@ -90,7 +90,7 @@ diorama/          the 3D workshop, loaded only on its own page
   js/kit.js       modelling helpers: rounded shapes, wood grain, glow
   js/room.js      the room, the window and the lights
   js/objects.js   one function per object, with its animation
-  js/stage.js     camera, depth of field, automatic quality
+  js/stage.js     camera, final picture, automatic quality
   js/main.js      mouse, touch, keyboard, cards, driving
   vendor/three/   three.js 0.188.0, unmodified, MIT
 assets/           images, opening clip and favicon
@@ -104,7 +104,8 @@ docs/             README screenshot
 
 Every model is built in code from boxes, cylinders and spheres; nothing is downloaded. Some objects really do
 what their project does, in miniature: the maze runs Q-learning, the arcade runner finds its jumps by failing,
-and the wheels of the robot turn the way real mecanum wheels would. Drag to look around, scroll or pinch to zoom,
+and the robot fetches the balls on its mecanum wheels, scores them and races its own best time. You can drive it too.
+Drag to look around, scroll or pinch to zoom,
 or use `Tab` and `Enter`. Without WebGL you get a picture and a plain list of links.
 
 ## The 3D scene

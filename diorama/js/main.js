@@ -220,10 +220,10 @@ function start() {
   const held = new Set();
   const KEYS = {
     ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right",
-    KeyQ: "ccw", KeyE: "cw", Space: "lift",
+    KeyQ: "ccw", KeyE: "cw", Space: "throw",
   };
   function startDriving() {
-    drive = { x: 0, z: 0, turn: 0, lift: false, idle: 0 };
+    drive = { x: 0, z: 0, turn: 0, throw: false, idle: 0 };
     byId.robot.drive = drive;
     pad.hidden = false;
     root.classList.add("is-driving");
@@ -245,9 +245,9 @@ function start() {
     drive.x = x * Math.cos(a) - y * Math.sin(a);
     drive.z = -x * Math.sin(a) - y * Math.cos(a);
     drive.turn = held.has("ccw") - held.has("cw");
-    drive.lift = held.has("lift");
+    drive.throw = held.has("throw");
     drive.idle = held.size ? 0 : drive.idle + dt;
-    if (drive.idle > 12) stopDriving(); // it goes back to practising on its own
+    if (drive.idle > 12) stopDriving(); // it goes back to work on its own
   }
   pad.querySelectorAll("button").forEach((b) => {
     const k = b.dataset.key, off = () => held.delete(k);
@@ -262,7 +262,7 @@ function start() {
     if (e.key === "Escape") return drive ? stopDriving() : hide();
     const k = KEYS[e.code];
     if (!k || !open || open.id !== "robot") return;
-    if (k === "lift" && (!drive || e.target.closest("button, a"))) return;
+    if (k === "throw" && (!drive || e.target.closest("button, a"))) return;
     if (!drive) startDriving();
     held.add(k);
     e.preventDefault();
@@ -288,6 +288,7 @@ function start() {
     stage.move(dt, sway);
     // The swinging light hangs between the camera and the bench, so it steps out of close-ups.
     if (!stage.fly || stage.fly.t > 0.45) byId.tether.group.visible = !open || open.id === "tether" || open.id === "robot";
+    root.classList.toggle("is-close", stage.cam.r < 21 * stage.fit);
     // The name tag above whatever is pointed at.
     const show = hot && hot !== open && !root.classList.contains("is-dragging");
     tip.classList.toggle("is-on", !!show);
@@ -295,7 +296,7 @@ function start() {
       v3.set(...hot.label).project(stage.camera);
       tip.textContent = things.find((t) => t.id === hot.id).title;
       const x = clamp(((v3.x + 1) / 2) * stage.w, 70, stage.w - 70), y = clamp(((1 - v3.y) / 2) * stage.h, 40, stage.h - 90);
-      tip.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+      tip.style.transform = `translate(${Math.round(x - tip.offsetWidth / 2)}px, ${Math.round(y - tip.offsetHeight)}px)`;
     }
     canvas.style.cursor = hover ? "pointer" : "";
   }

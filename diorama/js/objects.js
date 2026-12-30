@@ -6,7 +6,7 @@
 //   act    the short animation played on click
 //   update runs each frame; s.hot is 0..1 (hovered or open), s.live is 0 when motion is paused
 import * as THREE from "three";
-import { Bag, MATS, halo, contact, pool, glassMesh, rng, clamp, lerp, damp, ease } from "./kit.js";
+import { Bag, MATS, canvasTexture, halo, contact, pool, glassMesh, rng, clamp, lerp, damp, ease } from "./kit.js";
 import { BENCH_Y } from "./room.js";
 
 const TAU = Math.PI * 2;
@@ -39,11 +39,34 @@ export function robot(room) {
     f.box("metal", "#b9c0c4", side ? [0.1, 0.05, e * 2 + 0.1] : [e * 2 + 0.1, 0.05, 0.1], [x, 0.33, z], { r: 0.02 });
   });
   [[-e, -e], [e, -e], [-e, e], [e, e]].forEach(([x, z]) => f.box("satin", "#2b3033", [0.16, 0.42, 0.16], [x, 0, z], { r: 0.03 }));
-  // A goal box at the back of the field.
+  // The goal: a box at the back of the field, with a scoreboard on top.
   f.box("satin", "#2f8f7a", [1.3, 0.5, 0.1], [0, 0.07, -2.2], { r: 0.03 });
   [-0.62, 0.62].forEach((x) => f.box("satin", "#2f8f7a", [0.08, 0.5, 0.5], [x, 0.07, -1.98], { r: 0.03 }));
+  [-0.5, 0.5].forEach((x) => f.box("metal", "#b9c0c4", [0.05, 0.3, 0.05], [x, 0.55, -2.24], { r: 0.01 }));
+  f.box("satin", "#1b2023", [1.5, 0.54, 0.09], [0, 0.82, -2.24], { r: 0.03 });
   f.build(field);
   contact(room, 6.4, 6.4, [FX, 0.013, FZ], 0.5);
+
+  // The scoreboard is redrawn only when its words change.
+  let said = "";
+  const board = canvasTexture(384, 128, () => {}), ink = board.image.getContext("2d");
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.46), new THREE.MeshBasicMaterial({ map: board }));
+  sign.position.set(0, 1.09, -2.19);
+  field.add(sign);
+  const clock = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+  function say(left, right, hot) {
+    const words = left + "|" + right + hot;
+    if (words === said) return;
+    said = words;
+    ink.fillStyle = "#0b0e10";
+    ink.fillRect(0, 0, 384, 128);
+    ink.font = "400 70px 'JetBrains Mono', Consolas, monospace";
+    ink.textBaseline = "middle";
+    ink.fillStyle = hot ? "#ff9a5c" : "#7df0c4";
+    ink.textAlign = "left"; ink.fillText(left, 20, 68);
+    ink.textAlign = "right"; ink.fillText(right, 364, 68);
+    board.needsUpdate = true;
+  }
 
   const bot = group(field, 0, 0.07, 0);
   const body = new Bag();
@@ -96,62 +119,159 @@ export function robot(room) {
     m.castShadow = m.receiveShadow = true;
     m.position.set(x, 0.21, z);
     field.add(m);
-    return { m, vx: 0, vz: 0 };
+    return { m, vx: 0, vz: 0, state: "free" }; // free, held, air or in (the goal)
   });
 
   const pos = { x: -0.9, z: 0.9, a: 0.6 }, vel = { x: 0, z: 0, a: 0 };
-  const route = [[-1.3, 1.3, 0.8], [1.0, 1.2, 1.6], [1.4, -0.4, 3.0], [0, -1.2, 3.14], [-1.4, -1.0, 4.4], [-0.4, 0.2, 5.6]];
-  let at = 0, waiting = 0, spin = 0, liftGoal = 0, liftNow = 0;
+  const SLOTS = [[-0.42, 0.21, -1.98], [0.42, 0.21, -1.98], [-0.14, 0.21, -1.98], [0.14, 0.21, -1.98], [0, 0.45, -1.98]];
+  const LIM = HALF - 0.6, FLOOR = 0.21, r = rng(23);
+  let held = null, target = null, trying = 0, rest = 0, liftNow = 0, scored = 0, time = 0, best = 0, party = 0, ask = false, pressed = false;
+
+  const turnTo = (a) => Math.atan2(Math.sin(a - pos.a), Math.cos(a - pos.a));
+  const free = () => balls.filter((b) => b.state === "free");
+  // Send a ball through the air to a spot, then do something with it.
+  function toss(b, to, high, seconds, then) {
+    b.state = "air";
+    b.air = { from: b.m.position.clone(), to: new THREE.Vector3(...to), high, seconds, t: 0, then };
+  }
+  function goalIn(b) {
+    b.state = "in";
+    b.vx = b.vz = 0;
+    scored++;
+    ask = false;
+    if (scored === balls.length) { best = best ? Math.min(best, time) : time; party = 2.6; }
+  }
+  /* Throw the held ball: into the goal when facing it from close enough, otherwise just ahead. */
+  function shoot() {
+    const b = held, d = Math.hypot(pos.x, pos.z + 2);
+    held = null;
+    rest = 0.35;
+    if (d < 2.7 && Math.abs(turnTo(Math.atan2(-pos.x, -2 - pos.z))) < 0.5) {
+      const slot = SLOTS[balls.filter((o) => o.state === "in" || (o.state === "air" && o.air.scoring)).length];
+      toss(b, slot, 0.55, 0.3 + d * 0.14, goalIn);
+      b.air.scoring = true;
+    } else {
+      const sin = Math.sin(pos.a), cos = Math.cos(pos.a), edge = HALF - 0.2;
+      toss(b, [clamp(pos.x + sin * 1.9, -edge, edge), FLOOR, clamp(pos.z + cos * 1.9, -edge, edge)], 0.4, 0.45, () => {
+        b.state = "free"; b.vx = sin * 1.4; b.vz = cos * 1.4;
+      });
+    }
+  }
+  /* A finished round: the goal gives the balls back, spread over the field. */
+  function newRound() {
+    const spots = [];
+    balls.forEach((b, i) => {
+      let x, z, tries = 0;
+      do { x = (r() - 0.5) * 3.8; z = -0.7 + r() * 2.6; } while (tries++ < 60 && (Math.hypot(x - pos.x, z - pos.z) < 0.95 || spots.some((s) => Math.hypot(s[0] - x, s[1] - z) < 0.9)));
+      spots.push([x, z]);
+      toss(b, [x, FLOOR, z], 0.9, 0.6 + i * 0.09, () => { b.state = "free"; b.vx = (r() - 0.5) * 0.8; b.vz = 0.4; });
+    });
+    scored = 0; time = 0; target = null;
+  }
+  /* Drive to a spot while turning to an angle. Returns how far there is to go. */
+  const wish = { x: 0, z: 0, a: 0 };
+  function driveTo(x, z, a, top) {
+    const dx = x - pos.x, dz = z - pos.z, d = Math.hypot(dx, dz), v = Math.min(top, d * 3.2);
+    if (d > 0.02) { wish.x = (dx / d) * v; wish.z = (dz / d) * v; }
+    wish.a = clamp(turnTo(a) * 4, -3.2, 3.2);
+    return d;
+  }
+  /* What the robot does by itself: fetch the nearest ball, take it to the goal, throw it in, repeat. */
+  function work(dt, top) {
+    if (held) {
+      const x = clamp(pos.x * 0.45, -0.7, 0.7), z = -0.45, a = Math.atan2(-x, -2 - z);
+      const d = driveTo(x, z, a, top);
+      if (d < 0.12 && Math.abs(turnTo(a)) < 0.12 && liftNow > 0.85) shoot();
+      return;
+    }
+    if (rest > 0) return;
+    if (!target || target.state !== "free" || trying > 5) {
+      const skip = trying > 5 ? target : null, cost = (b) => Math.hypot(b.m.position.x - pos.x, b.m.position.z - pos.z);
+      if (skip) { skip.vx = -skip.m.position.x * 0.9; skip.vz = 0.9 - skip.m.position.z * 0.5; } // roll it out of an awkward corner
+      target = free().sort((a, b) => cost(a) + (a === skip ? 9 : 0) - cost(b) - (b === skip ? 9 : 0))[0] || null;
+      trying = 0;
+    }
+    if (!target) return;
+    trying += dt;
+    const p = target.m.position, d = Math.hypot(p.x - pos.x, p.z - pos.z) || 1;
+    let x = p.x - ((p.x - pos.x) / d) * 0.6, z = p.z - ((p.z - pos.z) / d) * 0.6;
+    if (z < -1.15 && Math.abs(x) < 1.2) x = 1.25 * Math.sign(p.x || 1), z = Math.max(z, -1.6); // beside the goal, not through it
+    const off = Math.abs(turnTo(Math.atan2(p.x - pos.x, p.z - pos.z)));
+    // Turn to face the ball before the last bit, so the claw arrives first.
+    driveTo(x, z, Math.atan2(p.x - pos.x, p.z - pos.z), d < 1.1 && off > 0.35 ? 0.15 : top);
+  }
+
   const self = {
     id: "robot", pos,
     hit: [4.9, 0.5, 4.9, FX, 0.25, FZ],
     label: [FX, 1.5, FZ],
     view: { az: 0.35, pol: 0.86, r: 11.5, at: [FX, 0.2, FZ] },
-    drive: null, // { x, z, turn } from the player, in field directions, or null
+    drive: null, // { x, z, turn, throw } from the player, in field directions, or null
+    get score() { return { scored, time, best, held: !!held, balls: balls.map((b) => b.state) }; },
     act() {
-      spin = 1.2;
-      liftGoal = 1;
+      ask = true; // when motion is paused, a click still asks for one goal
     },
     update(dt, s) {
-      let tx = 0, tz = 0, ta = 0;
+      const moving = s.live || ask || self.drive;
+      wish.x = wish.z = wish.a = 0;
+      rest = Math.max(0, rest - dt);
       if (self.drive) {
-        const k = Math.hypot(self.drive.x, self.drive.z) || 1;
-        const top = 2.3 / Math.max(1, k);
-        tx = self.drive.x * top; tz = self.drive.z * top; ta = self.drive.turn * 3;
-      } else if (spin > 0) {
-        spin -= dt;
-        ta = 5.4;
-      } else if (s.live) {
-        const [x, z, a] = route[at];
-        const dx = x - pos.x, dz = z - pos.z, d = Math.hypot(dx, dz);
-        const da = Math.atan2(Math.sin(a - pos.a), Math.cos(a - pos.a));
-        const v = Math.min(1.05 + s.hot * 0.5, d * 2.2);
-        if (d > 0.05) { tx = (dx / d) * v; tz = (dz / d) * v; }
-        ta = clamp(da * 2.2, -1.8, 1.8);
-        if (d < 0.08) {
-          waiting += dt;
-          liftGoal = waiting < 0.7 ? 1 : 0;
-          if (waiting > 1.3) { waiting = 0; at = (at + 1) % route.length; }
-        }
+        const k = Math.max(1, Math.hypot(self.drive.x, self.drive.z));
+        wish.x = (self.drive.x / k) * 2.3; wish.z = (self.drive.z / k) * 2.3; wish.a = self.drive.turn * 3;
+        if (self.drive.throw && !pressed && held) shoot();
+        pressed = self.drive.throw;
+      } else if (party > 0) {
+        if (party > 1) wish.a = 6; // a lap of honour, on the spot
+      } else if (moving) work(dt, 1.7 + s.hot * 0.4);
+
+      if (party > 0) {
+        party -= dt;
+        if (party <= 0) newRound();
+      } else if (moving && !balls.some((b) => b.state === "air" && !b.air.scoring && !time)) time += dt;
+      if (party > 0) say("BEST", clock(best), true);
+      else say(scored + "/" + balls.length, clock(time), false);
+
+      vel.x = damp(vel.x, wish.x, 7, dt); vel.z = damp(vel.z, wish.z, 7, dt); vel.a = damp(vel.a, wish.a, 9, dt);
+      pos.x = clamp(pos.x + vel.x * dt, -LIM, LIM);
+      pos.z = clamp(pos.z + vel.z * dt, -LIM, LIM);
+      if (pos.z < -1.15 && Math.abs(pos.x) < 1.2) { // the goal: slide out along the nearest side
+        if (1.2 - Math.abs(pos.x) < -1.15 - pos.z) pos.x = 1.2 * Math.sign(pos.x);
+        else pos.z = -1.15;
       }
-      vel.x = damp(vel.x, tx, 7, dt); vel.z = damp(vel.z, tz, 7, dt); vel.a = damp(vel.a, ta, 9, dt);
-      const lim = HALF - 0.6;
-      pos.x = clamp(pos.x + vel.x * dt, -lim, lim);
-      pos.z = clamp(pos.z + vel.z * dt, -lim, lim);
-      if (pos.z < -1.15 && Math.abs(pos.x) < 1.2) pos.z = -1.15; // the goal
       pos.a += vel.a * dt;
       bot.position.x = pos.x; bot.position.z = pos.z; bot.rotation.y = pos.a;
       // Mecanum wheels: forward, strafe and turn mix differently on each corner.
       const sin = Math.sin(pos.a), cos = Math.cos(pos.a);
       const fwd = vel.x * sin + vel.z * cos, left = vel.x * cos - vel.z * sin, turn = vel.a * 0.7;
       [fwd - left - turn, fwd + left + turn, fwd + left - turn, fwd - left + turn].forEach((v, i) => (wheels[i].rotation.x += (v / 0.145) * dt));
-      liftNow = damp(liftNow, Math.max(liftGoal, self.drive && self.drive.lift ? 1 : 0), 6, dt);
-      if (spin <= 0 && !waiting) liftGoal = 0;
-      lift.position.y = 0.24 + liftNow * 0.5;
+      // The claw stays down to fetch, and goes up near the goal or when asked.
+      const up = self.drive ? held || self.drive.throw : (held && pos.z < 0.7) || rest > 0;
+      liftNow = damp(liftNow, up ? 1 : held ? 0.3 : 0, 7, dt);
+      lift.position.y = 0.1 + liftNow * 0.6;
 
       balls.forEach((b, i) => {
         const p = b.m.position;
+        if (b.state === "held") {
+          p.set(pos.x + sin * 0.44, 0.07 + lift.position.y + 0.06, pos.z + cos * 0.44);
+          return;
+        }
+        if (b.state === "air") {
+          const f = b.air, k = (f.t = Math.min(1, f.t + dt / f.seconds));
+          p.lerpVectors(f.from, f.to, k);
+          p.y += Math.sin(k * Math.PI) * f.high;
+          if (k === 1) f.then(b);
+          return;
+        }
+        if (b.state === "in") return;
         let dx = p.x - pos.x, dz = p.z - pos.z, d = Math.hypot(dx, dz) || 1;
+        // Close and straight ahead: the claw takes it.
+        if (!held && rest <= 0 && party <= 0 && moving && d < 0.8 && Math.abs(turnTo(Math.atan2(dx, dz))) < 0.3 && liftNow < 0.3) {
+          held = b;
+          b.state = "held";
+          target = null;
+          trying = 0;
+          return;
+        }
         if (d < 0.68) {
           dx /= d; dz /= d;
           p.x = pos.x + dx * 0.68; p.z = pos.z + dz * 0.68;
@@ -159,6 +279,7 @@ export function robot(room) {
           b.vx += dx * push * 0.7; b.vz += dz * push * 0.7;
         }
         balls.slice(i + 1).forEach((o) => {
+          if (o.state !== "free") return;
           const q = o.m.position, ex = q.x - p.x, ez = q.z - p.z, g = Math.hypot(ex, ez) || 1;
           if (g < 0.28) {
             const h = (0.28 - g) / g / 2;
@@ -172,6 +293,15 @@ export function robot(room) {
         const edge = HALF - 0.15;
         if (Math.abs(p.x) > edge) { p.x = Math.sign(p.x) * edge; b.vx *= -0.6; }
         if (Math.abs(p.z) > edge) { p.z = Math.sign(p.z) * edge; b.vz *= -0.6; }
+        if (p.z < -1.62) {
+          // Rolled into the goal by itself: that counts too. Otherwise bounce off its sides.
+          const x = Math.abs(p.x);
+          if (x < 0.5) {
+            const slot = SLOTS[balls.filter((o) => o.state === "in" || (o.state === "air" && o.air.scoring)).length];
+            toss(b, slot, 0, 0.25, goalIn);
+            b.air.scoring = true;
+          } else if (x < 0.8) { p.x = 0.8 * Math.sign(p.x); b.vx = Math.abs(b.vx) * Math.sign(p.x) * 0.6; }
+        }
         b.vx = damp(b.vx, 0, 1.1, dt); b.vz = damp(b.vz, 0, 1.1, dt);
       });
     },

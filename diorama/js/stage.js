@@ -1,10 +1,18 @@
-// Renderer, camera and the final picture (depth of field, vignette).
+// Renderer, camera and the final picture (vignette and colour). Nothing is ever put out of focus.
 import * as THREE from "three";
 import { clamp, damp, ease, lerp } from "./kit.js";
 
 const HOME = { az: 0.54, pol: 1.14, r: 27, at: [-0.1, 2.0, -0.1] };
 const LIMIT = { az: [-0.25, 1.35], pol: [0.7, 1.5], r: [3, 29] };
 const FOV = 29;
+// Quality steps, best first: pixels per CSS pixel (at least, at most), the most pixels to draw, smooth edges,
+// second shadow. Ordinary screens get a picture drawn larger and shrunk, which cleans up the edges.
+const STEPS = [
+  { least: 1.5, cap: 2, most: 4.2e6, samples: 4, shadow: true },
+  { least: 1.25, cap: 2, most: 3.2e6, samples: 4, shadow: false },
+  { least: 1, cap: 1.5, most: 2.2e6, samples: 4, shadow: false },
+  { least: 1, cap: 1, most: 1.6e6, samples: 0, shadow: false },
+];
 
 export class Stage {
   constructor(canvas) {
@@ -23,9 +31,8 @@ export class Stage {
     this.shiftNow = [0, 0];
     this.fly = null;
     this.fit = 1;
-    this.blur = 0.55;
-    this.level = 0; // quality step: 0 is best
-    this.slow = 0;
+    this.level = 1; // which of STEPS; quick computers move up to the best after a few seconds
+    this.pace = { sum: 0, n: 0, good: 0, tries: 2, before: 0 };
     this.frames = 0;
     this.environment();
     this.composer();
@@ -46,47 +53,16 @@ export class Stage {
 
   composer() {
     this.target = new THREE.WebGLRenderTarget(2, 2, { format: THREE.RGBFormat, type: THREE.UnsignedInt101111Type, samples: 4 });
-    this.target.depthTexture = new THREE.DepthTexture(2, 2);
     this.post = new THREE.ShaderMaterial({
       depthTest: false, depthWrite: false,
-      uniforms: {
-        tColor: { value: this.target.texture }, tDepth: { value: this.target.depthTexture },
-        size: { value: new THREE.Vector2() }, nf: { value: new THREE.Vector2(1, 90) },
-        focus: { value: 20 }, amount: { value: 0 }, room: { value: 1.5 },
-      },
+      uniforms: { tColor: { value: this.target.texture } },
       vertexShader: "varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }",
       fragmentShader: /* glsl */ `
         varying vec2 u;
-        uniform sampler2D tColor, tDepth;
-        uniform vec2 size, nf;
-        uniform float focus, amount, room;
-        float dist(vec2 p) {
-          float z = texture2D(tDepth, p).x * 2. - 1.;
-          return 2. * nf.x * nf.y / (nf.y + nf.x - z * (nf.y - nf.x));
-        }
-        // How blurred a point is, in pixels: nothing near the focus, more further away.
-        float blur(float d) {
-          return min(max(abs(d - focus) - room, 0.) / d * amount, size.y * .011);
-        }
+        uniform sampler2D tColor;
         void main() {
-          vec3 sum = texture2D(tColor, u).rgb;
-          if (amount > 0.) {
-            float here = dist(u), r0 = blur(here), total = 1.;
-            float reach = max(r0, 1.5);
-            for (int i = 1; i < 22; i++) {
-              float k = float(i), a = k * 2.39996, r = sqrt(k / 21.) * reach;
-              vec2 p = u + vec2(cos(a), sin(a)) * r / size;
-              float d = dist(p), b = blur(d);
-              // Sharp things in front must not smear over the blur behind them.
-              float w = smoothstep(r - 1.2, r + .6, d > here ? min(b, r0) : b);
-              sum += min(texture2D(tColor, p).rgb, vec3(12.)) * w;
-              total += w;
-            }
-            sum /= total;
-          }
           vec2 q = u - .5;
-          sum *= 1. - dot(q, q) * .55;
-          gl_FragColor = vec4(sum, 1.);
+          gl_FragColor = vec4(texture2D(tColor, u).rgb * (1. - dot(q, q) * .55), 1.);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,
@@ -99,16 +75,13 @@ export class Stage {
 
   resize() {
     const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
-    // Never draw more than about two million pixels, whatever the screen.
-    const cap = [1.75, 1.25, 1, 0.8][this.level], px = Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(2.1e6 / (w * h)));
+    const step = STEPS[this.level], px = Math.min(Math.max(window.devicePixelRatio || 1, step.least), step.cap, Math.sqrt(step.most / (w * h)));
     this.gl.setPixelRatio(px);
     this.gl.setSize(w, h, false);
     const W = Math.floor(w * px), H = Math.floor(h * px);
     this.target.setSize(W, H);
-    const samples = this.level < 2 ? 4 : 0;
-    if (this.target.samples !== samples) { this.target.dispose(); this.target.samples = samples; }
-    if (this.extraShadow) this.extraShadow.castShadow = this.level === 0;
-    this.post.uniforms.size.value.set(W, H);
+    if (this.target.samples !== step.samples) { this.target.dispose(); this.target.samples = step.samples; }
+    if (this.extraShadow) this.extraShadow.castShadow = step.shadow;
     this.w = w; this.h = h;
     this.camera.aspect = w / h;
     // On tall screens, step back until the whole model fits across.
@@ -167,11 +140,8 @@ export class Stage {
   }
 
   render() {
-    const gl = this.gl, u = this.post.uniforms, r = this.cam.r;
+    const gl = this.gl;
     if (this.frames++ % 2 === 0) gl.shadowMap.needsUpdate = true;
-    u.focus.value = r - (this.focused ? 0 : 1);
-    u.room.value = clamp(r * 0.1, 0.35, 2.4);
-    u.amount.value = this.level >= 3 ? 0 : this.blur * this.target.height * 0.07;
     gl.info.reset();
     gl.setRenderTarget(this.target);
     gl.render(this.scene, this.camera);
@@ -179,16 +149,34 @@ export class Stage {
     gl.render(this.quadScene, this.quadCam);
   }
 
-  /* Watch the frame rate and trade sharpness for smoothness when needed. */
+  /* Watch the frame rate. Give up some sharpness when that really helps, and take it back afterwards. */
   judge(ms) {
-    if (ms > 250) return; // a hidden or just-woken tab, not a slow computer
-    this.slow = lerp(this.slow || ms, ms, 0.04);
-    this.since = (this.since || 0) + 1;
-    if (this.since > 45 && this.slow > 22 && this.level < 3) {
-      this.level++;
-      this.since = 0;
-      this.slow = 0;
-      this.resize();
+    const p = this.pace;
+    if (ms > 250) { p.sum = p.n = 0; return; } // a hidden or just-woken tab, not a slow computer
+    p.sum += ms;
+    if (++p.n < 60) return;
+    const mean = p.sum / p.n;
+    p.sum = p.n = 0;
+    if (p.before) {
+      // One step down should be clearly quicker. If not, something else sets the pace (a battery saver, say).
+      const helped = mean < p.before * 0.88;
+      p.before = 0;
+      if (!helped) { p.stuck = mean; return this.setLevel(this.level - 1); }
     }
+    if (mean > 26 && this.level < STEPS.length - 1 && !(p.stuck && mean < p.stuck * 1.3)) {
+      if (p.raised) p.tries--; // the better picture was too much; after two tries, stay where it runs well
+      p.raised = false;
+      p.before = mean;
+      p.good = 0;
+      this.setLevel(this.level + 1);
+    } else if (mean < 19 && this.level > 0 && p.tries > 0 && ++p.good >= 6) {
+      p.good = 0;
+      p.raised = true;
+      this.setLevel(this.level - 1);
+    }
+  }
+  setLevel(n) {
+    this.level = n;
+    this.resize();
   }
 }

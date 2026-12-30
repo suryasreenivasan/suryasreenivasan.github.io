@@ -1,6 +1,21 @@
 /* The workshop page. Colours come from ../css/style.css; day and night switch its theme. */
 
+/* At night the page uses the colours of the home page's lower half. */
+:root[data-theme="dark"] {
+  --bg: #080a0f;
+  --surface: #0d1118;
+  --ink: #f1f5f9;
+  --muted: #9aa7b8;
+  --line: #1e2430;
+  --accent: #ff7a45;
+  --accent-ink: #080a0f;
+  --warm: #ff7a45;
+}
+:root[data-theme="light"] { --accent: #b8441a; --warm: #b8441a; }
+
 body { transition: background-color 0.8s; }
+main { --sans: Geist, "Helvetica Neue", Arial, sans-serif; font-family: var(--sans); letter-spacing: 0; }
+main h1, main h2, main h3 { font-weight: 500; letter-spacing: -0.04em; }
 .nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
 
 .stage {
@@ -9,6 +24,7 @@ body { transition: background-color 0.8s; }
   min-height: 460px;
   overflow: hidden;
   background: #15131d;
+  border-bottom: 1px solid var(--line);
 }
 .stage__still, .stage__scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage__still { object-fit: cover; }
@@ -22,14 +38,14 @@ body { transition: background-color 0.8s; }
   position: absolute;
   left: var(--edge);
   top: 1.5rem;
-  max-width: 16rem;
+  max-width: 19rem;
   pointer-events: none;
   transition: opacity 0.4s;
 }
-.stage__intro h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+.stage__intro h1 { font-size: clamp(1.9rem, 1.1rem + 2vw, 2.9rem); }
 .stage__intro p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.45; }
-.stage:not(.is-live) .stage__intro { padding: 0.9rem 1.1rem; border-radius: var(--radius); background: var(--surface); }
-.is-loading #state { color: var(--ink); font-weight: 600; }
+.stage:not(.is-live) .stage__intro { padding: 0.9rem 1.1rem; border-radius: 2px; background: var(--surface); }
+.is-loading #state { color: var(--ink); }
 .is-loading #state::before {
   content: "";
   display: inline-block;
@@ -42,29 +58,28 @@ body { transition: background-color 0.8s; }
 }
 @keyframes glow { from { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .is-loading #state::before { animation: none; } }
-.has-card .stage__intro { opacity: 0; }
+.has-card .stage__intro, .is-close .stage__intro { opacity: 0; }
 
 .tip {
   position: absolute;
   left: 0;
   top: 0;
   padding: 0.25rem 0.7rem;
+  border: 1px solid #364052;
   border-radius: 2px;
-  background: #fff8e8;
-  color: #2b1d10;
-  font-weight: 650;
-  font-size: 0.92rem;
+  background: #080a0f;
+  color: #f1f5f9;
+  font-size: 0.875rem;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.6);
   transition: opacity 0.15s;
 }
 .tip.is-on { opacity: 1; }
 
-/* Small round controls */
+/* Controls */
 .tools button, .pad button, .note button, .dock button {
-  font: 600 0.9rem var(--sans);
+  font: 400 0.9rem var(--sans);
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -109,14 +124,13 @@ body { transition: background-color 0.8s; }
   padding: 1.15rem 1.25rem 1.2rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.75);
+  border-radius: 2px;
   outline: none;
-  animation: rise 0.45s cubic-bezier(.2, .8, .3, 1);
+  animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .note[hidden], .pad[hidden] { display: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.note h2 { font-size: 1.35rem; padding-right: 2.4rem; }
+.note h2 { font-size: 1.6rem; padding-right: 2.4rem; }
 .note p { margin: 0.45rem 0 0; line-height: 1.45; }
 .note__links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .note .note__links { margin-top: 0.9rem; }
@@ -134,27 +148,32 @@ body { transition: background-color 0.8s; }
   gap: 0.4rem;
 }
 .pad button { height: 3.3rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad .pad__throw { grid-column: 1 / -1; height: 2.6rem; }
 .pad button:active { background: var(--accent); color: var(--accent-ink); }
 .pad p { grid-column: 1 / -1; margin: 0.2rem 0 0; font-size: 0.85rem; line-height: 1.35; color: var(--ink); }
 
-.things { padding-block: 3rem 4rem; }
-.things ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.6rem 2rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
-.things h3 { font-size: 1.1rem; }
-.things li p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.98rem; }
-.things__links { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
-.things__links a { font-weight: 600; padding-block: 0.15rem; }
-.things__foot { margin: 2.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.things { padding-block: clamp(4.5rem, 10vw, 9rem) 4rem; }
+.things h2 { font-size: clamp(2.5rem, 1.1rem + 4.6vw, 6rem); letter-spacing: -0.045em; line-height: 0.98; }
+.things ul { list-style: none; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; }
+.things li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 0.8fr); gap: 0.6rem clamp(1.5rem, 4vw, 4.5rem); align-items: baseline; padding-block: 1.6rem; border-top: 1px solid var(--line); }
+.things h3 { font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem); line-height: 1.05; }
+.things li p { margin: 0; max-width: 46ch; font-size: 1.0625rem; line-height: 1.5; }
+.things__links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; }
+.things__links a { color: var(--muted); padding-block: 0.15rem; }
+.things__links a:hover { color: var(--ink); }
+.things__foot { margin: 0; padding-top: 1.6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 
 @media (max-width: 760px) {
   .stage__intro { top: 4.6rem; right: 1.25rem; max-width: none; }
-  .stage__intro h1 { font-size: 1.6rem; }
+  .stage__intro h1 { font-size: 1.9rem; }
+  .things li { grid-template-columns: 1fr; }
   .stage__intro p { font-size: 0.93rem; }
   .tools { top: 0.9rem; left: 1.25rem; right: 1.25rem; justify-content: space-between; gap: 0.25rem; }
   .tools button:has(span) { padding: 0 0.6rem; }
   .dock { justify-content: flex-start; mask-image: linear-gradient(90deg, transparent, #000 1.25rem calc(100% - 2.5rem), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem calc(100% - 2.5rem), transparent); }
   .has-card .dock { display: none; }
   .note { left: 1.25rem; bottom: 1.1rem; width: calc(100% - 2.5rem); }
-  .pad { bottom: 9.4rem; grid-template-columns: repeat(3, 3.4rem); }
+  .pad { bottom: 10.2rem; grid-template-columns: repeat(3, 3.4rem); }
   .pad button { height: 3.4rem; }
   .pad p { display: none; }
   .is-driving .note p:not(.note__links) { display: none; }

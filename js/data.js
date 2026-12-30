@@ -406,6 +406,6 @@ window.PROJECTS = [
 window.WORKSHOP = {
   robot: {
     title: "Practice robot",
-    hook: "I do FTC robotics. This one has mecanum wheels, so it can slide sideways. Take it for a drive.",
+    hook: "I do FTC robotics. This one has mecanum wheels, so it can slide sideways. It collects all five balls, scores them and tries to beat its best time. Take over and see if you can.",
   },
 };
