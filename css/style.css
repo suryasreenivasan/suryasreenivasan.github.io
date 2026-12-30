@@ -238,7 +238,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.08; letter-spacing: -0.
 
 .controls { display: grid; gap: 1.1rem; max-width: 24rem; }
 .controls[hidden] { display: none; }
-.quiet { color: var(--quiet); font-size: 0.875rem; }
+.quiet { max-width: 26rem; color: var(--quiet); font-size: 0.875rem; }
 .below .btn--hot { justify-self: start; background: var(--hot); border-color: var(--hot); color: var(--night); font-family: var(--sans); transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease); }
 .below .btn--hot:hover { background: #ff9a70; border-color: #ff9a70; }
 

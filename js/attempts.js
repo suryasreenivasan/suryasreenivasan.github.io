@@ -16,13 +16,14 @@
   /* ---------- views: where the camera stands for each part of the page ---------- */
 
   // look: the point looked at; turn and tilt in degrees; far: distance; from/to: the stretch of the level
-  // that stays lit; lit: how much each kind of attempt stands out.
+  // that stays lit; start/practice: how much each kind of attempt stands out; clear: where, across the window,
+  // the scene is fully there, so it stays out of the words.
   var VIEWS = {
-    all: { x: 70, y: 0, z: 70, turn: -32, tilt: 34, far: 292, from: 0, to: 9999, start: 1, practice: 1, rows: ROWS },
-    stuck: { x: 34, y: 6, z: 40, turn: 24, tilt: 17, far: 128, from: 648, to: 744, start: 1, practice: 1, rows: ROWS },
-    practice: { x: 104, y: 2, z: 20, turn: -34, tilt: 24, far: 104, from: 0, to: 9999, start: 0.3, practice: 1, rows: 24 },
-    flag: { x: 112, y: 4, z: 84, turn: 58, tilt: 21, far: 158, from: 2900, to: 9999, start: 1, practice: 1, rows: ROWS },
-    end: { x: 86, y: 0, z: 84, turn: -146, tilt: 22, far: 236, from: 0, to: 9999, start: 1, practice: 1, rows: ROWS },
+    all: { x: 70, y: 0, z: 70, turn: -32, tilt: 34, far: 292, from: 0, to: 9999, start: 1, practice: 1, rows: ROWS, clear: 0.5 },
+    stuck: { x: 34, y: 6, z: 40, turn: 24, tilt: 17, far: 128, from: 648, to: 744, start: 1, practice: 1, rows: ROWS, clear: 0.5 },
+    practice: { x: 104, y: 2, z: 20, turn: -34, tilt: 24, far: 104, from: 0, to: 9999, start: 0.3, practice: 1, rows: 24, clear: 0.5 },
+    flag: { x: 112, y: 4, z: 84, turn: 58, tilt: 21, far: 158, from: 2900, to: 9999, start: 1, practice: 1, rows: ROWS, clear: 0.5 },
+    end: { x: 80, y: 0, z: 88, turn: -146, tilt: 22, far: 236, from: 0, to: 9999, start: 1, practice: 1, rows: ROWS, clear: 0.7 },
   };
   var KEYS = Object.keys(VIEWS.all), EASED = KEYS.concat("low");
 
@@ -46,7 +47,7 @@
   var BOX_COLOR = "#version 300 es\n" +
     "precision highp float;" +
     "in vec3 at; in vec3 side; in vec2 on; flat in float kind; flat in float cell; flat in float chosen;" +
-    "uniform vec3 eye; uniform vec2 span, lit, fog, size; uniform float tallscreen;" +
+    "uniform vec3 eye; uniform vec2 span, lit, fog, size; uniform float tallscreen, clear;" +
     "out vec4 color;" +
     "void main(){" +
     " vec3 night = vec3(0.0314, 0.0392, 0.0588);" +
@@ -63,18 +64,18 @@
     " if (chosen > 0.5) c = vec3(1.0, 0.478, 0.271) * (0.55 + 0.45 * light);" +
     " float haze = smoothstep(fog.x, fog.y, distance(eye, vec3(at.x, at.y, -at.z)));" +
     " vec2 spot = gl_FragCoord.xy / size;" +
-    " float veil = tallscreen > 0.1 ? smoothstep(tallscreen - 0.06, tallscreen + 0.1, 1.0 - spot.y) : smoothstep(0.16, 0.48, spot.x);" + // the scene fades out behind the words
+    " float veil = tallscreen > 0.1 ? smoothstep(tallscreen - 0.06, tallscreen + 0.1, 1.0 - spot.y) : smoothstep(clear * 0.5, clear, spot.x);" + // the scene fades out behind the words
     " color = vec4(mix(night, mix(c, night, haze * 0.9), 0.07 + 0.93 * veil), 1.0);" +
     "}";
   var LINE = "#version 300 es\n" +
     "precision highp float; layout(location=0) in vec4 at; uniform mat4 camera; out float hot; out vec3 where;" +
     "void main(){ hot = at.w; where = vec3(at.xy, -at.z); gl_Position = camera * vec4(where, 1.0); }";
   var LINE_COLOR = "#version 300 es\n" +
-    "precision highp float; in float hot; in vec3 where; uniform vec3 eye; uniform vec2 fog, size; uniform float tallscreen; out vec4 color;" +
+    "precision highp float; in float hot; in vec3 where; uniform vec3 eye; uniform vec2 fog, size; uniform float tallscreen, clear; out vec4 color;" +
     "void main(){ vec3 night = vec3(0.0314,0.0392,0.0588);" +
     " vec3 c = hot > 0.5 ? vec3(1.0,0.478,0.271) : vec3(0.165,0.196,0.259);" +
     " vec2 spot = gl_FragCoord.xy / size;" +
-    " float veil = tallscreen > 0.1 ? smoothstep(tallscreen - 0.06, tallscreen + 0.1, 1.0 - spot.y) : smoothstep(0.16, 0.48, spot.x);" + // the scene fades out behind the words
+    " float veil = tallscreen > 0.1 ? smoothstep(tallscreen - 0.06, tallscreen + 0.1, 1.0 - spot.y) : smoothstep(clear * 0.5, clear, spot.x);" + // the scene fades out behind the words
     " color = vec4(mix(night, mix(c, night, smoothstep(fog.x, fog.y, distance(eye, where)) * 0.85), 0.07 + 0.93 * veil), 1.0); }";
 
   function program(vertex, fragment) {
@@ -238,6 +239,7 @@
     gl.uniform2fv(lines.fog, now.fog);
     gl.uniform2f(lines.size, canvas.width, canvas.height);
     gl.uniform1f(lines.tallscreen, width < 760 ? now.low : 0);
+    gl.uniform1f(lines.clear, now.clear);
     gl.drawArrays(gl.LINES, 0, lineCount);
     gl.useProgram(blocks.program);
     gl.bindVertexArray(blockShape);
@@ -246,6 +248,7 @@
     gl.uniform2fv(blocks.fog, now.fog);
     gl.uniform2f(blocks.size, canvas.width, canvas.height);
     gl.uniform1f(blocks.tallscreen, width < 760 ? now.low : 0);
+    gl.uniform1f(blocks.clear, now.clear);
     gl.uniform1f(blocks.rows, now.rows);
     gl.uniform1f(blocks.tall, TALL);
     gl.uniform2f(blocks.span, now.from, now.to);
