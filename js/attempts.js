@@ -22,7 +22,7 @@
     stuck: { x: 34, y: 6, z: 40, turn: 24, tilt: 17, far: 128, from: 648, to: 744, start: 1, practice: 1, rows: ROWS },
     practice: { x: 104, y: 2, z: 20, turn: -34, tilt: 24, far: 104, from: 0, to: 9999, start: 0.3, practice: 1, rows: 24 },
     flag: { x: 112, y: 4, z: 84, turn: 58, tilt: 21, far: 158, from: 2900, to: 9999, start: 1, practice: 1, rows: ROWS },
-    end: { x: 62, y: 0, z: 92, turn: -146, tilt: 22, far: 236, from: 0, to: 9999, start: 1, practice: 1, rows: ROWS },
+    end: { x: 86, y: 0, z: 84, turn: -146, tilt: 22, far: 236, from: 0, to: 9999, start: 1, practice: 1, rows: ROWS },
   };
   var KEYS = Object.keys(VIEWS.all), EASED = KEYS.concat("low");
 
