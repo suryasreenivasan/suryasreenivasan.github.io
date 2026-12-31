@@ -146,6 +146,22 @@ window.PROJECTS = [
     source: { href: "https://github.com/suryasreenivasan/lanternslide" },
   },
   {
+    title: "Starling Hour",
+    hook: "You are a falcon at sunset, trying to catch one bird out of 1,800.",
+    body:
+      "Fly at the middle of the flock and there are too many birds to follow. Find one at the edge, stay with it, then strike. Each starling only follows its seven nearest neighbours, a rule scientists found in real flocks, and every shape you see comes out of that.",
+    status: "live",
+    image: {
+      src: "assets/starling-hour.jpg",
+      alt: "A falcon flies low over a marsh toward a flock of starlings, with the sun setting behind it.",
+      width: 800,
+      height: 450,
+    },
+    tags: ["3D game", "Simulation", "WebGL"],
+    open: { href: "https://suryasreenivasan.github.io/starling-hour/", label: "Play" },
+    source: { href: "https://github.com/suryasreenivasan/starling-hour" },
+  },
+  {
     title: "Backstitch",
     hook: "A programming language you can run backward.",
     body:
