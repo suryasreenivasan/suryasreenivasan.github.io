@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { Stage } from "./stage.js";
 import { buildRoom } from "./room.js";
 import * as make from "./objects.js";
+import * as more from "./more.js";
 import { clamp, damp } from "./kit.js";
 
 const $ = (s) => document.querySelector(s);
@@ -13,6 +14,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const AGAIN = {
   robot: "Drive it", arcade: "Speed up the training", garden: "Grow it again", tank: "Feed them", lighthouse: "Read the blinks",
   tether: "Let go again", tuner: "Pluck a string", maze: "Forget and relearn", birds: "Play the tune",
+  car: "Light them again", snow: "Grow another", plate: "Play another note",
 };
 
 // Building the room keeps the browser busy for a moment, so let "Building the workshop…" appear first.
@@ -37,7 +39,7 @@ function start() {
   const stage = new Stage(canvas), { scene } = stage;
   const { room, setDay, key } = buildRoom(scene);
   stage.extraShadow = key; // the first thing to go on a slow computer
-  const objects = [make.robot, make.arcade, make.garden, make.tuner, make.maze, make.tank, make.lighthouse, make.tether, make.birds].map((f) => f(room));
+  const objects = [make.robot, make.arcade, make.garden, make.tuner, make.maze, make.tank, make.lighthouse, make.tether, make.birds, more.car, more.snow, more.plate].map((f) => f(room));
   const byId = Object.fromEntries(objects.map((o) => [o.id, o]));
   const hits = objects.flatMap((o) => {
     o.state = { hot: 0, live: 1 };

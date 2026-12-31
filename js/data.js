@@ -134,6 +134,7 @@ window.PROJECTS = [
   },
   {
     title: "Lanternslide",
+    diorama: "car",
     hook: "A drifting game where your flame only burns while you slide.",
     body:
       "Drift down a mountain road at night and light the lanterns as you slide past. Hit a wall hard or spin, and the flame blows out, along with everything you haven't kept. It has ten roads, medals and a ghost of your best run, with car physics, graphics and sound all made in code.",
@@ -211,6 +212,7 @@ window.PROJECTS = [
   },
   {
     title: "Sixfold",
+    diorama: "snow",
     hook: "Grow a snowflake by steering the weather it falls through.",
     body:
       "Dry, cold air gives plain hexagons, and damp air near -15 °C gives feathery ferns. Nothing about the shape is drawn or stored: it grows one cell of ice at a time, from rules about water vapour freezing and melting.",
@@ -227,6 +229,7 @@ window.PROJECTS = [
   },
   {
     title: "Hushlines",
+    diorama: "plate",
     hook: "Draw a metal plate, make it sing, and see the shape of the sound.",
     body:
       "Sand jumps off the parts of the plate that shake and settles on the thin lines that stay still. Every shape has its own notes and patterns, worked out from the physics while you wait. People first saw this in the 1780s, with a violin bow and a brass plate.",

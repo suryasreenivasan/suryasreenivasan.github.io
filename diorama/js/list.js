@@ -1,7 +1,7 @@
 // Works without 3D: turns js/data.js into the list of things in the workshop.
 (function () {
   "use strict";
-  var ORDER = ["robot", "arcade", "maze", "tank", "garden", "tether", "birds", "lighthouse", "tuner"];
+  var ORDER = ["robot", "arcade", "car", "maze", "snow", "tank", "plate", "garden", "tether", "birds", "lighthouse", "tuner"];
   var extra = window.WORKSHOP || {};
   var things = ORDER.map(function (id) {
     var mine = (window.PROJECTS || []).filter(function (p) { return p.diorama === id && p.status !== "soon"; });
